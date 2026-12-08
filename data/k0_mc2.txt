@@ -1,0 +1,2 @@
+MC E[A^2 R_y] (exact piece extrema, n=1024): 0.11695 +- 0.00045
+claimed 0.11750

@@ -1,0 +1,579 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\bY}{\mathbf{Y}}
+\newcommand{\bZ}{\mathbf{Z}}
+\newcommand{\bW}{\mathbf{W}}
+\newcommand{\bL}{\mathbf{L}}
+\newcommand{\bG}{\boldsymbol{\Gamma}}
+\newcommand{\YY}{\mathbb{Y}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\WW}{\mathbb{W}}
+\newcommand{\LL}{\mathbb{L}}
+\newcommand{\GG}{\mathbb{G}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\dR}{d_{\mathcal{R}_0}}
+\newcommand{\Xih}{\widehat{\Xi}}
+\newcommand{\lv}{\mathfrak{a}}
+
+\title[Loop attachment along SLE$_2$ in rough $p$-variation]{Chronological loop attachment along SLE$_2$ converges in rough $p$-variation}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+Berestycki and Sauzedde proved that attaching to a radial SLE$_2$ path, in the order in which it first meets them, the loops of an independent Brownian loop soup of intensity one produces a planar Brownian motion, and asked whether their attachment map is continuous in $p$-variation, H\"older or rough path topologies, possibly only along cusps $\lambda\ge C\,d_{\mathcal R_0}^{\,\beta}$ in the inverse speed $\lambda$ at which the spine is followed. We prove a deterministic estimate for deleting loops from an attachment in the step-two $p$-variation rough path metric, $2<p<3$, and deduce a notion of input convergence (spine lifts, clock measures, matched loops and uniformly small tails) under which the enhanced attachment converges, with no lower bound on $\lambda$. For the input distance $d_{\mathcal R_0}$ used by Berestycki and Sauzedde no cusp gives continuity, already at the first level. In their Brownian coupling, almost surely, finite attachments with $\lambda_n\to0$ converge in rough $p$-variation to the Stratonovich lift of the Brownian motion, and the L\'evy area of the Brownian motion is the Young area of the SLE$_2$ spine plus the absolutely convergent sum of the signed areas of the loops. The signed area carried by hit loops of duration at most $\varepsilon$ has conditional variance $\varepsilon^{11/8+o(1)}$ and is asymptotically Gaussian; along a straight segment of length $L$ the variance is $cL\varepsilon^{3/2}/(32\sqrt{2\pi})+O(\varepsilon^2)$. H\"older topologies and a quantitative form of the cusp remain open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $D$ be the unit disk, let $\gamma$ be the radial SLE$_2$ path in $D$ between $0$ and $\partial D$, oriented from $0$ to the boundary and parametrised as in~\cite[\S1.2]{BS26}, and let $\cL$ be an independent Brownian loop soup of intensity one in $D$. Berestycki and Sauzedde~\cite{BS26} proved the radial form of a conjecture of Lawler and Werner~\cite[Conjecture~1]{LW04} (stated there for chordal SLE$_2$ and the Brownian excursion): if the loops of $\cL$ met by $\gamma$ are attached to $\gamma$ in the order in which $\gamma$ first meets them, each rerooted at the meeting point, the result is a continuous path $W=\Xi(\gamma,\cL)$ distributed as planar Brownian motion started at $0$ and stopped on leaving $D$~\cite[Theorem~1.5]{BS26}. The proof rests on a deterministic map $\Xi(\cX,\lambda,B)$, defined for a simple path, a locally finite family of loops, an inverse speed $\lambda\ge0$ at which the spine is followed and a tie-break $B$. It is continuous in the uniform topology at $\lambda=0$ on a set $\cR$ of regular configurations~\cite[Theorem~4.11]{BS26}, which contains $(\gamma,\cL)$ almost surely~\cite[Proposition~5.1]{BS26}, and it is applied to lattice approximations with $\lambda_n>0$~\cite[Theorem~5.4]{BS26}. The last of the open problems in~\cite[\S7]{BS26} asks whether $\Xi$ is continuous for $\alpha$-H\"older or $p$-variation distances and in rough path topologies, and suggests that this might hold only along cusps $\lambda\ge C\,\dR(\cX,\cX')^\beta$, with the input distance $\dR$ of~\cite[\S4.2]{BS26} adapted to the norms in question.
+
+We treat the step-two $p$-variation rough path topology, $2<p<3$. The loops and the spine are enhanced by their own lifts and the attachment is enhanced by concatenation (Section~\ref{sec:common}). Our main probabilistic result is the following; the deterministic statements behind it are described after it.
+
+\begin{theorem}\label{thm:intro}
+In the coupling of~\cite[Theorem~1.5]{BS26}, almost surely the following hold for every $p\in(2,3)$.
+\begin{enumerate}
+\item The path $\gamma$ has finite $r$-variation for some $r<2$, so it has a Young lift $\bG$.
+\item Let $\bL_j$ be the Stratonovich lift of the $j$-th hit loop, cut at its root, let $h_j$ be its $p$-variation size and $A_j$ its signed area. Then $\sum_jh_j^p<\infty$ and $\sum_j|A_j|<\infty$.
+\item The Stratonovich lift $\bW$ of $W$ is the chronological attachment of the $\bL_j$ to $\bG$. In particular the L\'evy area of $W$ over its lifetime is the Young area of $\gamma$ plus $\sum_jA_j$.
+\item For every increasing sequence of finite sets of hit loops exhausting them and every sequence $\lambda_n>0$ tending to zero, the enhanced finite attachments converge to $\bW$ in the $p$-variation rough path metric.
+\end{enumerate}
+\end{theorem}
+
+This is Theorem~\ref{thm:brownian}. Behind it are three deterministic results. Theorem~\ref{thm:deletion} compares two attachments that differ by deleting loops on a common clock: in the inhomogeneous $p$-variation metric, the first levels differ by at most twice the $\ell^p$ norm of the deleted loop sizes, and the second levels differ by the $q$-variation, $q=p/2$, of the chronological sum of the deleted areas, up to an explicit error. Corollary~\ref{cor:criterion} deduces that the finite attachments converge exactly when $\sum_jh_j^p<\infty$ and $\sum_j|A_j|<\infty$. Theorem~\ref{thm:moving} gives a notion of input convergence (convergence of the spine lifts and of the clock measures, matching of the macroscopic loops, and uniformly small tails of $\sum h^p$ and $\sum|A|$) in which the enhanced attachment is continuous, with no relation imposed between $\lambda$ and the other inputs. Proposition~\ref{prop:obstruction} shows that $\dR$ itself cannot serve: there are regular configurations converging to a regular configuration in $\dR$ along which, for every choice of $\lambda_n>0$, the attachments do not converge in $p$-variation at the first level, or do not converge at the second level although their first levels, terminal areas and added $p$-energies all converge. So no cusp in $\dR$ alone suffices, and an adapted input distance must control the quantity identified by Theorem~\ref{thm:deletion}.
+
+We also show that the lattice approximations of~\cite{BS26} converge, with their polygonal lifts, to $\bW$ in probability in every H\"older rough path metric of exponent in $(1/3,1/2)$ (Proposition~\ref{prop:lattice}), and that the set of times at which $W$ traverses the spine (outside all loop excursions) has Hausdorff and box dimension $5/8$ (Proposition~\ref{prop:dim}). The size of the area that a duration cutoff discards is computed in Sections~\ref{sec:sle} and~\ref{sec:segment}: along SLE$_2$, the hit loops of duration at most $\varepsilon$ carry signed area of conditional variance $\varepsilon^{11/8+o(1)}$, asymptotically Gaussian (Corollary~\ref{cor:sle}), and along a straight segment of length $L$ in a soup of intensity $c$ the variance is $cL\varepsilon^{3/2}/(32\sqrt{2\pi})+O(\varepsilon^2)$ (Theorem~\ref{thm:segment}). The constant comes from the identity $\int_0^1\E[Y_u^2\max Y]\,du=3\sqrt{2\pi}/64$ for the standard Brownian bridge $Y$.
+
+\subsection*{Relation to previous work}
+Berestycki and Sauzedde constructed $\Xi$, proved its uniform continuity on $\cR\times\{0\}$~\cite[Theorem~4.11]{BS26} and the identity in law $\Xi(\gamma,\cL)\overset{d}{=}W$~\cite[Theorem~1.5]{BS26}, and coupled it with loop-erased random walk and the random walk loop soup~\cite[Theorems~1.2 and~5.4]{BS26}, using the convergence of loop-erased random walk to SLE$_2$~\cite[Theorem~1.1]{LSW04} and Lawler and Werner's loop soup~\cite{LW04}. In~\cite[\S7]{BS26} they note the first-level estimate $\|X\|_{p\text{-var}}\le C_p(\|\gamma\|_{p\text{-var}}+\sum_\ell\|\ell\|_{p\text{-var}})$, a slight adaptation of~\cite[Proposition~2.4]{BS26}. Earlier, Zhan~\cite[Theorem~2.1]{Zha11} showed that planar Brownian motion stopped on leaving a simply connected domain has a loop-erasure that is the reversal of a radial SLE$_2$ curve, and Sapozhnikov and Shiraishi~\cite[Theorem~1.1]{SS18} proved that the range of Brownian motion has the law of the union of the range of the loop-erasure scaling limit and the hit loops, in two and three dimensions; neither statement concerns the order of traversal. Werness~\cite[Theorem~1.1 and \S4.1]{Wer12} showed that chordal SLE$_\kappa$, $\kappa\le4$, has finite $p$-variation for $p>1+\kappa/8$, so that Young integrals along it exist. The rough path tools we use are Lyons' theory~\cite{Lyo98} in the form of~\cite{FV10}, Young's inequality~\cite{You36}, the H\"older regularity of the Brownian rough path~\cite[Theorem~16]{FV05}, forward regularisation~\cite[Proposition~6 and Remark~12]{RV07} and the Donsker theorem in rough path topology of Breuillard, Friz and Huesmann~\cite[Theorem~1]{BFH09}. New here are: the deletion estimate and the convergence criterion; continuity in rough $p$-variation in an adapted input topology without a cusp; the failure of every cusp in the unadapted $\dR$, at both levels; the pathwise identification of the Stratonovich lift of $W$, with the decomposition of its L\'evy area into the Young area of SLE$_2$ and loop areas; the rough path form of the lattice convergence; the dimension of the spine times; the order $\varepsilon^{11/8+o(1)}$ and the Gaussian limit of the discarded area; and the constant for the segment. The H\"older question and a quantitative cusp are not addressed (see the open problems at the end).
+
+\section{Rough paths of step two}\label{sec:rp}
+
+Write $x\wedge y=x^1y^2-x^2y^1$ for $x,y\in\R^2$ and $J$ for the matrix with $J_{12}=1$, $J_{21}=-1$, $J_{11}=J_{22}=0$. On $\R^2\times\R^{2\times2}$ use the product $(x,X)(y,Y)=(x+y,X+Y+x\otimes y)$, with unit $(0,0)$ and inverse $(x,X)^{-1}=(-x,-X+x\otimes x)$, and use the maximum of the absolute values of the entries as norm $|\cdot|$ on vectors and matrices, so that $|x\otimes y|\le|x||y|$ and $|J|=1$. Elements $(0,AJ)$ commute with everything.
+
+A \emph{path} $\bY$ on $[a,b]$ is a continuous map into this group, together with a starting point $y(a)\in\R^2$; its increments $\bY_{s,t}=\bY(s)^{-1}\bY(t)=(y_{s,t},\YY_{s,t})$ satisfy Chen's identity $\bY_{s,u}=\bY_{s,t}\bY_{t,u}$, and its first level is the path $y(t)=y(a)+y_{a,t}$. For a function $\omega$ of pairs $s\le t$ in $[a,b]$ and $r\ge1$ let
+\[
+ \|\omega\|_{r;[a,b]}=\sup_\pi\Big(\sum_{[s,t]\in\pi}|\omega_{s,t}|^r\Big)^{1/r},
+\]
+the supremum over partitions $\pi$ of $[a,b]$. A finite family of nonoverlapping subintervals can be completed to a partition, so its sum is at most $\|\omega\|_{r;[a,b]}^r$; we use this repeatedly. Fix $p\in(2,3)$ and $q=p/2$. $\bY$ is a $p$-rough path if $\|y\|_p+\|\YY\|_q<\infty$, and
+\[
+ \rho_p(\bY,\bZ)=|y(a)-z(a)|+\|y-z\|_{p;[a,b]}+\|\YY-\ZZ\|_{q;[a,b]}
+\]
+is the inhomogeneous $p$-variation distance (cf.~\cite[Ch.~8]{FV10}); paths on different intervals are compared after affine rescaling of time to $[0,1]$. A path of bounded variation $z$ has the canonical lift $S(z)_{s,t}=(z_{s,t},\int_s^tz_{s,u}\otimes dz_u)$. We call $\bY$ \emph{geometric} if it is a $\rho_p$-limit of canonical lifts of continuous paths of bounded variation (cf.~\cite[Ch.~9]{FV10}). Then the symmetric part of $\YY_{s,t}$ is $\frac12y_{s,t}\otimes y_{s,t}$ and $\YY_{s,t}=\frac12y_{s,t}\otimes y_{s,t}+\lv_{s,t}J$, where $\lv$ is the L\'evy area. If $y_{s,t}=0$ then $\YY_{s,t}=\lv_{s,t}J$; for a closed path of bounded variation $\lv_{s,t}$ is the signed area $\frac12\oint y\wedge dy$.
+
+For a continuous nondecreasing $\theta:[c,d]\to[a,b]$ write $\bY\circ\theta$ for the path with increments $\bY_{\theta(s),\theta(t)}$ and starting point $y(\theta(c))$.
+
+\begin{lemma}\label{lem:basic}
+Let $\bY,\bZ$ be $p$-rough paths on $[a,b]$.
+\begin{enumerate}
+\item For $\theta$ as above, $\|y\circ\theta-z\circ\theta\|_{p;[c,d]}\le\|y-z\|_{p;[a,b]}$ and the same holds at level two, with equality if $\theta$ is onto. Images of geometric paths are geometric.
+\item If $(\bY_n)$ is $\rho_p$-Cauchy, there is a $p$-rough path $\bY$ with $\rho_p(\bY_n,\bY)\to0$, and $\bY$ is geometric if the $\bY_n$ are.
+\item Let $a=r_0<\dots<r_N=b$, suppose $|y_{s,t}|,|z_{s,t}|\le R$ for all $s\le t$, and let $\eta=\sum_{i=1}^N(\|y-z\|_{p;[r_{i-1},r_i]}+\|\YY-\ZZ\|_{q;[r_{i-1},r_i]})$. Then $\rho_p(\bY,\bZ)\le|y(a)-z(a)|+2N(1+N^2R)\eta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) A partition of $[c,d]$ maps to a family of nonoverlapping intervals $[\theta(s),\theta(t)]$, some degenerate; if $\theta$ is onto, every partition of $[a,b]$ is the image of one of $[c,d]$. Composing approximating lifts with $\theta$ gives the last claim. (2) The single-interval bounds $|y_{s,t}-z_{s,t}|\le\|y-z\|_p$ and $|\YY_{s,t}-\ZZ_{s,t}|\le\|\YY-\ZZ\|_q$ show that the $\bY_n$ converge uniformly to a continuous $\bY$ satisfying Chen's identity. For a fixed partition, $\sum|y^n_{s,t}-y_{s,t}|^p=\lim_m\sum|y^n_{s,t}-y^m_{s,t}|^p\le\sup_{m\ge n}\|y^n-y^m\|_p^p$, and likewise at level two, so $\rho_p(\bY_n,\bY)\le\sup_{m\ge n}\rho_p(\bY_n,\bY_m)\to0$. A diagonal argument gives the last claim. (3) Take a partition. Intervals containing no $r_i$ in their interior lie in one stretch $[r_{i-1},r_i]$, and their contributions sum to at most $\eta^p$ at level one and $\eta^q$ at level two. At most $N-1$ intervals contain some $r_i$ in their interior; split such an interval at these points into pieces $e_1,\dots,e_m$, $m\le N$, lying in distinct stretches. Then $|y_{s,t}-z_{s,t}|\le\sum_l|y_{e_l}-z_{e_l}|\le\eta$. By Chen's identity $\YY_{s,t}=\sum_l\YY_{e_l}+\sum_{l<l'}y_{e_l}\otimes y_{e_{l'}}$, and $y\otimes y'-z\otimes z'=(y-z)\otimes y'+z\otimes(y'-z')$, so $|\YY_{s,t}-\ZZ_{s,t}|\le\eta+N^2R\eta$. Hence $\|y-z\|_p^p\le N\eta^p$ and $\|\YY-\ZZ\|_q^q\le N(1+N^2R)^q\eta^q$.
+\end{proof}
+
+\begin{lemma}[Clock lemma]\label{lem:clock}
+Let $\bZ$ be a geometric $p$-rough path on $[0,1]$ and let $\theta_n,\theta:[c,d]\to[0,1]$ be continuous and nondecreasing with $\theta_n\to\theta$ uniformly. Then $\rho_p(\bZ\circ\theta_n,\bZ\circ\theta)\to0$.
+\end{lemma}
+
+\begin{proof}
+Given $\epsilon>0$ choose a path $z$ of bounded variation $\ell$ with $\rho_p(\bZ,S(z))<\epsilon$. By Lemma~\ref{lem:basic}(1), $\rho_p(\bZ\circ\theta_n,\bZ\circ\theta)\le4\epsilon+\rho_p(S(z)\circ\theta_n,S(z)\circ\theta)$ (the starting points of $\bZ\circ\theta_n$ and $S(z)\circ\theta_n$ differ by at most $\rho_p(\bZ,S(z))$, and so do the variation terms; likewise for $\theta$). The map $(u,v)\mapsto S(z)_{u,v}$ is uniformly continuous, so the differences $\Delta_{s,t}=S(z)_{\theta_n(s),\theta_n(t)}-S(z)_{\theta(s),\theta(t)}$ tend to zero uniformly in $s\le t$, at both levels; so do the starting points. Over a partition, $\sum|\Delta^{(1)}_{s,t}|^p\le\sup|\Delta^{(1)}|^{p-1}\cdot2\ell$, because the intervals $[\theta_n(s),\theta_n(t)]$ do not overlap and neither do the $[\theta(s),\theta(t)]$. The second level of $S(z)$ over $[u,v]$ has norm at most the square of the variation of $z$ on $[u,v]$, so $\sum|\Delta^{(2)}_{s,t}|^{1/2}\le2\ell$ and $\sum|\Delta^{(2)}_{s,t}|^q\le\sup|\Delta^{(2)}|^{q-1/2}\cdot2\ell$. Both tend to zero.
+\end{proof}
+
+\begin{lemma}[Young lift]\label{lem:young}
+Let $\gamma:[0,1]\to\R^2$ be continuous with finite $r$-variation, $1\le r<2$. The Young integrals $\GG_{s,t}=\int_s^t\gamma_{s,u}\otimes d\gamma_u$ define a geometric $p$-rough path $\bG=(\gamma,\GG)$, and $|\GG_{s,t}|\le C_r\|\gamma\|_{r;[s,t]}^2$.
+\end{lemma}
+
+\begin{proof}
+The bound is Young's inequality~\cite{You36} (see~\cite[Ch.~6]{FV10}). Fix $r'\in(r,2)$. Piecewise linear interpolations $\gamma^\pi$ of $\gamma$ along partitions of mesh tending to zero converge uniformly and have $r$-variation at most $3\|\gamma\|_r$, so by interpolation they converge in $r'$-variation. The control form of Young's inequality, $|\int_s^ta_{s,u}\otimes db_u|\le C\|a\|_{r';[s,t]}\|b\|_{r';[s,t]}$, applied to $\int(\gamma^\pi-\gamma)\otimes d\gamma^\pi+\int\gamma\otimes d(\gamma^\pi-\gamma)$, together with the Cauchy--Schwarz inequality over partitions, gives $\|\GG^\pi-\GG\|_{r'/2}\le C\|\gamma^\pi-\gamma\|_{r'}(\|\gamma^\pi\|_{r'}+\|\gamma\|_{r'})\to0$. Since $r'<p$ and $r'/2<q$, the lifts $S(\gamma^\pi)$ converge to $\bG$ in $\rho_p$.
+\end{proof}
+
+\section{Deleting loops on a common clock}\label{sec:common}
+
+\begin{definition}[Attachment on a common clock]\label{def:common}
+Let $T>0$, let $(I_j)_{j\in H}$ be a countable family of pairwise disjoint nonempty open intervals $I_j=(a_j,b_j)\subset(0,T)$, and let $K=[0,T]\setminus\bigcup_jI_j$. Let $\bG$ be a geometric $p$-rough path on $[0,1]$ with first level $\gamma$ (the spine), and let $c:[0,T]\to[0,1]$ be continuous, nondecreasing and onto, constant on each $\bar I_j$ (the spine clock). For $j\in H$ let $\bL_j=(\ell_j,\LL_j)$ be a geometric $p$-rough path on $[0,1]$ with $\ell_{j;0,1}=0$ (a loop lift), and put
+\[
+ h_j=\max\big(\|\ell_j\|_p,\|\LL_j\|_q^{1/2}\big),\qquad \LL_{j;0,1}=A_jJ .
+\]
+For $F\subset H$ with $\sum_{j\in F}|A_j|<\infty$ let $C_F(t)=\sum_{j\in F,\,b_j\le t}A_j$ and define $\bY^F$ by $y^F(0)=\gamma(0)$ and
+\[
+ \bY^F(t)=\begin{cases}\bG_{0,c(t)}\,(0,C_F(t)J)\,\bL_{j;0,(t-a_j)/(b_j-a_j)}, & t\in I_j,\ j\in F,\\ \bG_{0,c(t)}\,(0,C_F(t)J), & \text{otherwise.}\end{cases}
+\]
+\end{definition}
+
+So $\bY^F$ runs the spine on the clock $c$, runs the loop $\bL_j$ through the slot $I_j$ for $j\in F$, and pauses in the slots of $H\setminus F$. For $t\in I_j$ we have $C_F(t)=C_F(a_j)$, and $C_F(b_j)=C_F(a_j)+A_j$ for $j\in F$ (only $I_j$ ends in $(a_j,b_j]$), so $\bY^F$ is continuous across slot ends. At accumulation points of slots, continuity requires the increments of the $\bL_j$ to tend to zero uniformly along the slots involved. This holds when $\sum_{j\in F}h_j^p<\infty$, since $|\ell_{j;s,t}|\le h_j$ and $|\LL_{j;s,t}|\le h_j^2$, and this is assumed whenever $\bY^F$ is used with $F$ infinite. For $s\le t$ in $K$,
+\begin{equation}\label{eq:Kincrement}
+ \bY^F_{s,t}=\bG_{c(s),c(t)}\,\big(0,(C_F(t)-C_F(s))J\big).
+\end{equation}
+
+\begin{theorem}[Deletion estimate]\label{thm:deletion}
+Let $F\subset G\subset H$ with $\sum_{j\in G}|A_j|<\infty$, let $E=G\setminus F$ and
+\[
+ u=\Big(\sum_{j\in E}h_j^p\Big)^{1/p},\quad M=\Big(\sum_{j\in G}h_j^p\Big)^{1/p},\quad B=\|\gamma\|_{p;[0,1]},
+\]
+and let $V$ be the $q$-variation of $C_E$ on the ordered set $K$, that is, the supremum of $(\sum_i|C_E(t_{i+1})-C_E(t_i)|^q)^{1/q}$ over finite increasing sequences in $K$. Then $V\le\sum_{j\in E}|A_j|$ and
+\begin{equation}\label{eq:deletion}
+ \|y^G-y^F\|_{p;[0,T]}\le2u,\qquad V\le\|\YY^G-\YY^F\|_{q;[0,T]}\le V+2u^2+2(B+M)u .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+$V\le\sum_E|A_j|$ because $\ell^q\le\ell^1$. For the lower bound take partitions with points in $K$ (both $0$ and $T$ lie in $K$); by~\eqref{eq:Kincrement} the first levels of the increments agree and the second levels differ by $(C_E(t)-C_E(s))J$.
+
+For the upper bounds we may assume $M<\infty$. Take a partition of $[0,T]$ and an interval $[s,t]$ of it. If $s$ and $t$ lie in the closure of one slot $\bar I_j$, call the whole increment the \emph{initial piece}; it is an increment of $\bL_j$ (run linearly through the slot) if $j\in G$, the unit for $\bY^F$ if $j\notin F$, and the two paths agree on it if $j\in F$. Otherwise let $s'=s$ if $s\in K$ and $s'=b_j$ if $s\in I_j$, let $t'=t$ if $t\in K$ and $t'=a_i$ if $t\in I_i$; then $s\le s'\le t'\le t$, $s',t'\in K$, and Chen's identity writes the increment of either path over $[s,t]$ as $P\,\Pi\,Q$ with initial piece $P$ over $[s,s']$, middle piece $\Pi$ over $[s',t']$ and final piece $Q$ over $[t',t]$. By~\eqref{eq:Kincrement} the middle pieces of the two paths have the same first level $m=\gamma_{c(s'),c(t')}$ and second levels differing by $(C_E(t')-C_E(s'))J$. Write $P^G=(p^G,\mathbb P^G)$, $P^F=(p^F,\mathbb P^F)$ and so on, and $\Delta$ for differences between $G$ and $F$. Then
+\begin{align*}
+ y^G_{s,t}-y^F_{s,t}&=\Delta p+\Delta q,\\
+ \YY^G_{s,t}-\YY^F_{s,t}&=\Delta\mathbb P+\Delta\mathbb Q+(C_E(t')-C_E(s'))J+\Delta p\otimes m+m\otimes\Delta q+\Delta p\otimes q^G+p^F\otimes\Delta q .
+\end{align*}
+The initial pieces that differ belong to loops $j\in E$, and for a fixed loop the initial pieces lying in its slot have disjoint interiors; the same holds for final pieces. Hence, over the partition, the $\ell^p$ norm of $(\Delta p)$ is at most $(\sum_E\|\ell_j\|_p^p)^{1/p}\le u$, the $\ell^q$ norm of $(\Delta\mathbb P)$ is at most $(\sum_E\|\LL_j\|_q^q)^{1/q}\le(\sum_Eh_j^{2q})^{1/q}=u^2$, and similarly for final pieces; the $\ell^p$ norms of $(p^F)$ and $(q^G)$ are at most $M$. The intervals $[c(s'),c(t')]$ do not overlap, so the $\ell^p$ norm of $(m)$ is at most $B$, and the points $s'\le t'$ of successive intervals form an increasing sequence in $K$, so the $\ell^q$ norm of $(C_E(t')-C_E(s'))$ is at most $V$. By Minkowski's inequality in $\ell^p$ the first levels differ by at most $2u$. By Minkowski's inequality in $\ell^q$ ($q>1$) and the Cauchy--Schwarz bound $(\sum(a_kb_k)^q)^{1/q}\le\|a\|_{\ell^{p}}\|b\|_{\ell^{p}}$, the second levels differ by at most $u^2+u^2+V+uB+Bu+uM+Mu$.
+\end{proof}
+
+\begin{remark}\label{rem:deletion-numerics}
+The program \texttt{code/deletion\_check.py} tests~\eqref{eq:deletion} on $2000$ random configurations (a random polygonal spine, $2$ to $6$ random polygonal loops, a random deletion set, $p\in(2.05,2.95)$), computing the discrete $p$- and $q$-variations over all sample points by dynamic programming. There were no violations, the largest ratio of $\|\YY^G-\YY^F\|_q$ to the upper bound was $0.30$, and, for the last configuration, the second-level difference on all pairs of points of $K$ equalled $(C_E(t)-C_E(s))J$ to rounding error (output in \texttt{data/deletion\_check.txt}). This checks discrete partitions only.
+\end{remark}
+
+\begin{corollary}[Convergence criterion]\label{cor:criterion}
+The net $(\bY^F)$, $F$ ranging over the finite subsets of $H$ ordered by inclusion, converges in $\rho_p$ if and only if
+\begin{equation}\label{eq:criterion}
+ \sum_{j\in H}h_j^p<\infty\qquad\text{and}\qquad\sum_{j\in H}|A_j|<\infty .
+\end{equation}
+The limit is then $\bY^H$, which is a continuous geometric $p$-rough path.
+\end{corollary}
+
+\begin{proof}
+If~\eqref{eq:criterion} holds, apply Theorem~\ref{thm:deletion} with $G=H$: as $F$ increases, $u$ and $\sum_{H\setminus F}|A_j|\ge V$ tend to zero while $B$ and $M$ are fixed, so $\rho_p(\bY^F,\bY^H)\to0$. For finite $F$, $\bY^F$ is a finite concatenation of reparametrised geometric paths, hence geometric by Lemma~\ref{lem:basic}(1),(3) (concatenate approximating lifts); $\bY^H$ is then continuous and geometric by Lemma~\ref{lem:basic}(2). Conversely, suppose the net converges. Given $\eta>0$ there is a finite $F_0$ with $\rho_p(\bY^{F_0\cup G'},\bY^{F_0})<\eta$ for every finite $G'$ disjoint from $F_0$. The increment over $[0,T]$ and~\eqref{eq:Kincrement} give $|\sum_{j\in G'}A_j|<\eta$; taking $G'$ inside the set where $A_j>0$, then where $A_j<0$, gives $\sum_{j\notin F_0}|A_j|\le2\eta$. Next, inside each slot $I_j$, $j\in G'$, the path $\bY^{F_0\cup G'}$ runs $\bL_j$ while $\bY^{F_0}$ is constant. Putting near-optimal partitions of all these slots into one partition of $[0,T]$ gives $\sum_{j\in G'}(\|\ell_j\|_p^p+\|\LL_j\|_q^q)\le\eta^p+\eta^q$, and $h_j^p=\max(\|\ell_j\|_p^p,\|\LL_j\|_q^q)$, so $\sum_{j\notin F_0}h_j^p\le\eta^p+\eta^q$.
+\end{proof}
+
+\begin{remark}\label{rem:exhaustion}
+For a prescribed increasing exhaustion $F_n\uparrow H$ by finite sets the same argument shows that $(\bY^{F_n})$ converges if and only if $\sum_jh_j^p<\infty$ and $(C_{F_n})$ is Cauchy in $q$-variation on $K$: apply~\eqref{eq:deletion} to $F_n\subset F_m$ and use Lemma~\ref{lem:basic}(2). This allows cancellations between areas along a specified cutoff.
+\end{remark}
+
+\section{Moving inputs and the input distance}\label{sec:moving}
+
+\begin{definition}[Attachment data]\label{def:data}
+An \emph{attachment datum} $\kappa$ consists of a geometric $p$-rough path $\bG$ on $[0,1]$ with first level $\gamma$ (the spine, its parameter rescaled to $[0,1]$), a number $\lambda\ge0$ (the total time spent on the spine), a countable set $H$, and for $j\in H$ a first-hit parameter $\sigma_j\in[0,1]$, a duration $t_j>0$ and a loop lift $\bL_j$ on $[0,1]$, together with a total order $\prec$ on $H$ such that $\sigma_i<\sigma_j$ implies $i\prec j$. We require $\tau=\lambda+\sum_jt_j<\infty$, condition~\eqref{eq:criterion}, and that the clock measure
+\[
+ m_\kappa=\lambda\,\mathrm{Leb}_{[0,1]}+\sum_{j\in H}t_j\,\delta_{\sigma_j}
+\]
+has support $[0,1]$. The physical slots are $I_j=(T_j,T_j+t_j)$ with $T_j=\lambda\sigma_j+\sum_{i\prec j}t_i$, the spine clock is $c_\kappa(t)=\inf\{x\in[0,1]:m_\kappa([0,x])\ge t\}$ on $[0,\tau]$, and the enhanced attachment $\Xih(\kappa)$ is the path $\bY^H$ of Definition~\ref{def:common} for these slots, this clock, $\bG$ and the $\bL_j$. Its normalisation is $\widehat Y_\kappa(s)=\Xih(\kappa)(\tau s)$, $s\in[0,1]$.
+\end{definition}
+
+Since $m_\kappa$ has full support, $x\mapsto m_\kappa([0,x])$ is strictly increasing, so $c_\kappa$ is continuous, nondecreasing and onto $[0,1]$. For $x<\sigma_j$ we have $m_\kappa([0,x])<m_\kappa([0,\sigma_j))\le T_j$ and $m_\kappa([0,\sigma_j])\ge T_j+t_j$, so $c_\kappa=\sigma_j$ on $\bar I_j$; on a stretch free of slots, $c_\kappa$ is affine with slope $1/\lambda$. Hence $c_\kappa$, rescaled, is the function $\sigma_{\cX,\lambda'}$ of~\cite[\S2.5]{BS26} (affine interpolation between slots), with $\lambda'=\lambda/t_\gamma$ when the spine has duration $t_\gamma$, and the first level of $\Xih(\kappa)$ is the path $\Xi(\cX,\lambda',B)$ of~\cite[(1)]{BS26} when the $\bL_j$ lift the loops rerooted at their temporal roots and $\prec$ is the order given by the tie-break $B$.
+
+\begin{theorem}\label{thm:moving}
+Let $\kappa$ and $\kappa_n$, $n\ge1$, be attachment data, with entries $\bG_n,\lambda_n,H_n,\sigma_{n,i},t_{n,i},\bL_{n,i}$ for $\kappa_n$ and $h_{n,i},A_{n,i}$ defined from $\bL_{n,i}$. Assume:
+\begin{enumerate}
+\item[(H1)] $\rho_p(\bG_n,\bG)\to0$ and $m_{\kappa_n}\to m_\kappa$ weakly; the atoms $\sigma_j$, $j\in H$, of $m_\kappa$ are pairwise distinct and lie in $(0,1)$.
+\item[(H2)] For each $j\in H$ and $n\ge n_j$ there is $j_n\in H_n$, with $j\mapsto j_n$ injective on $\{j:n_j\le n\}$, such that $\sigma_{n,j_n}\to\sigma_j$, $t_{n,j_n}\to t_j$ and $\rho_p(\bL_{n,j_n},\bL_j)\to0$.
+\item[(H3)] For some increasing sequence of finite sets $G_k\uparrow H$,
+\[
+ \lim_{k\to\infty}\limsup_{n\to\infty}\sum_{i\in H_n\setminus\{j_n:j\in G_k\}}\big(h_{n,i}^p+|A_{n,i}|\big)=0 .
+\]
+\end{enumerate}
+Then $\tau_n\to\tau$ and $\rho_p(\widehat Y_{\kappa_n},\widehat Y_\kappa)\to0$. Moreover, for $T^*\ge\sup_n\tau_n$ the paths $t\mapsto\Xih(\kappa_n)(t\wedge\tau_n)$ converge in $\rho_p$ on $[0,T^*]$ to $t\mapsto\Xih(\kappa)(t\wedge\tau)$. No relation between $\lambda_n$ and the other inputs is assumed.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (clocks).} $\tau_n=m_{\kappa_n}([0,1])\to\tau$. Let $\bar F_n(x)=m_{\kappa_n}([0,x])/\tau_n$, $\bar F$ likewise, and $\bar c_n(s)=c_{\kappa_n}(\tau_ns)$, $\bar c(s)=c_\kappa(\tau s)$, the generalised inverses of $\bar F_n$, $\bar F$. Weak convergence gives $\bar F_n(x)\to\bar F(x)$ at continuity points of $\bar F$. For $s\in(0,1)$ and $\epsilon>0$ pick continuity points $x_1\in(\bar c(s)-\epsilon,\bar c(s))$ and $x_2\in(\bar c(s),\bar c(s)+\epsilon)$ (one-sided if $\bar c(s)\in\{0,1\}$). Strict monotonicity of $\bar F$ gives $\bar F(x_1)<s<\bar F(x_2)$, hence $x_1\le\bar c_n(s)\le x_2$ for large $n$. As $\bar c_n(0)=\bar c(0)=0$, the $\bar c_n$ are monotone and $\bar c$ is continuous, the convergence is uniform on $[0,1]$.
+
+\emph{Step 2 (slot ends).} Fix $j\in H$. The residual measures $m_{\kappa_n}-t_{n,j_n}\delta_{\sigma_{n,j_n}}$ converge weakly to $m'=m_\kappa-t_j\delta_{\sigma_j}$, which has no atom at $\sigma_j$. Given $\epsilon$, choose continuity points $x_1<\sigma_j<x_2$ of $m'$ with $m'((x_1,x_2))<\epsilon$. For large $n$, $\sigma_{n,j_n}\in(x_1,x_2)$, and $T_{n,j_n}$, which is the residual mass of $[0,\sigma_{n,j_n})$ plus part of the residual mass at $\sigma_{n,j_n}$ (tied loops preceding $j_n$, and $\lambda_n\sigma_{n,j_n}$ included), lies between the residual masses of $[0,x_1]$ and $[0,x_2]$. Hence $T_{n,j_n}\to T_j$, and the normalised slots of $j_n$ converge to that of $j$.
+
+\emph{Step 3 (truncation).} For $n$ large let $\widehat Y_n^{(k)}$ be the path $\bY^F$ of Definition~\ref{def:common} on the normalised physical clock of $\kappa_n$ with $F=\{j_n:j\in G_k\}$, and $\widehat Y^{(k)}$ the same for $\kappa$ with $F=G_k$. Theorem~\ref{thm:deletion} with $G=H_n$ bounds $\rho_p(\widehat Y_{\kappa_n},\widehat Y_n^{(k)})$ by $2u+V+2u^2+2(B_n+M_n)u$, where $u^p$ and $V$ are at most the tail sum in~(H3), $B_n=\|\gamma_n\|_p$ is bounded, and $M_n^p\le\sum_{j\in G_k}h_{n,j_n}^p+(\text{tail})$ is bounded because $h_{n,j_n}\to h_j$. By~(H3), $\lim_k\limsup_n\rho_p(\widehat Y_{\kappa_n},\widehat Y_n^{(k)})=0$, and likewise $\rho_p(\widehat Y_\kappa,\widehat Y^{(k)})\to0$. It remains to prove $\rho_p(\widehat Y_n^{(k)},\widehat Y^{(k)})\to0$ for fixed $k$.
+
+\emph{Step 4 (fixed $k$).} The limiting normalised slots $J_j$, $j\in G_k$, are closed intervals separated from each other and from $0$ and $1$: between the slots of $i$ and $j$ with $\sigma_i<\sigma_j$ lies the mass $m_\kappa((\sigma_i,\sigma_j))>0$, and $m_\kappa([0,\sigma_j))>0$, $m_\kappa((\sigma_j,1])>0$, by full support and $\sigma_j\in(0,1)$. By Step~2, for large $n$ the slots of the $j_n$ appear in the same order, and the piecewise linear homeomorphism $\psi_n$ of $[0,1]$ mapping their endpoints to those of the $J_j$ tends uniformly to the identity. Put $\bZ_n=\widehat Y_n^{(k)}\circ\psi_n^{-1}$. By Lemma~\ref{lem:basic}(1) and the clock lemma,
+\[
+ \rho_p(\widehat Y_n^{(k)},\widehat Y^{(k)})\le\rho_p(\bZ_n,\widehat Y^{(k)})+\rho_p(\widehat Y^{(k)}\circ\psi_n,\widehat Y^{(k)}),
+\]
+and the last term tends to zero because $\widehat Y^{(k)}$ is geometric (Corollary~\ref{cor:criterion}). Apply Lemma~\ref{lem:basic}(3) to $\bZ_n$ and $\widehat Y^{(k)}$ with the stretches cut at the endpoints of the $J_j$; the first-level increments are bounded uniformly in $n$. On $J_j$ both paths run $\bL_{n,j_n}$, respectively $\bL_j$, linearly through the same interval, so the distance there is at most $\rho_p(\bL_{n,j_n},\bL_j)\to0$. On a stretch between slots both paths pause in all other slots, so by Definition~\ref{def:common} their increments are $\bG_n\circ\theta_n$ and $\bG\circ\theta$ with $\theta_n=\bar c_n\circ\psi_n^{-1}$ and $\theta=\bar c$, and $\theta_n\to\theta$ uniformly by Step~1. By Lemma~\ref{lem:basic}(1) and the clock lemma, the distance there is at most $\rho_p(\bG_n,\bG)+\rho_p(\bG\circ\theta_n,\bG\circ\theta)\to0$. The starting points $\gamma_n(0)\to\gamma(0)$. Hence $\rho_p(\bZ_n,\widehat Y^{(k)})\to0$.
+
+\emph{Step 5 (stopped paths).} $\Xih(\kappa_n)(t\wedge\tau_n)=\widehat Y_{\kappa_n}(\theta_n(t))$ with $\theta_n(t)=\min(t/\tau_n,1)\to\min(t/\tau,1)$ uniformly on $[0,T^*]$; conclude with Lemma~\ref{lem:basic}(1) and the clock lemma applied to the geometric path $\widehat Y_\kappa$.
+\end{proof}
+
+\begin{remark}
+For a regular configuration $\cX\in\cR$ and configurations $\cX'$ close to it in $\dR$, the first-hit parameters and the temporal roots of matched macroscopic loops converge~\cite[Proposition~3.11, Corollary~3.12 and Lemma~4.4]{BS26}, so the rerooted loops converge uniformly. Hypothesis~(H2) asks in addition for convergence of their lifts in $\rho_p$, and hypothesis~(H3) for the uniform tails that Theorem~\ref{thm:deletion} identifies. The next proposition shows that~(H3) cannot be dropped.
+\end{remark}
+
+\begin{proposition}\label{prop:obstruction}
+There is a configuration $\cX\in\cR$ such that for every $p\in(2,3)$ and every choice of $\lambda_N>0$ (for instance $\lambda_N\to0$ with $\lambda_N\ge C\dR(\cX,\cX_N)^\beta$ for given $C,\beta>0$) the following hold, where the enhanced attachments use canonical lifts of the polygonal loops and spine.
+\begin{enumerate}
+\item There are $\cX_N\in\cR$ with $\dR(\cX,\cX_N)\to0$, added $p$-energy $\sum h^p\to0$, and $\|\YY_N-\YY\|_q\ge1$ for the normalised attachments $\widehat Y_N$ of $(\cX_N,\lambda_N)$ and $\widehat Y$ of $(\cX,0)$.
+\item There are $\cX_N\in\cR$ with $\dR(\cX,\cX_N)\to0$ and $\|y_N-y\|_p\ge1$.
+\item If $\lambda_N\to0$, there are $\cX_N\in\cR$ with $\dR(\cX,\cX_N)\to0$, added $p$-energy tending to zero, the same terminal increment as $\widehat Y$, and $\sup_{s\le t}|\widehat Y_{N;s,t}-\widehat Y_{s,t}|\to0$ at both levels and $\|y_N-y\|_p\to0$, while $\|\YY_N-\YY\|_q\ge1-o(1)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{The base configuration.} The spine is $\gamma(x)=(x,0)$, $x\in[0,1]$. Fix distinct irrational numbers $\xi_j$, $j\ge1$, dense in $(0,1)$, and let $\ell_j$ be the boundary of the square with vertices $(\xi_j,0)$, $(\xi_j+a_j,\pm a_j)$, $(\xi_j+2a_j,0)$, $a_j=2^{-j-4}$, run counterclockwise at constant speed in time $t_j=2^{-j}$ from its bottom vertex. Its range meets the spine only at its left vertex and, if it lies in $[0,1]\times\{0\}$, its right vertex, so its first hit is the left vertex, visited once at an interior time, and the two adjacent edges go into the upper and the lower half-plane. Thus all conditions (i)--(v) defining $\cR$ in~\cite[\S2.3]{BS26} hold, with Definition~3.1 of~\cite{BS26} for (v): the total time is $1$, the loops have speed $\sqrt2/4$ and so are equicontinuous, the first hits $\xi_j$ are distinct, interior and dense, and each root is unique and bilateral. Moreover $h_j\le4\sqrt2a_j$ (the $p$-variation of a polygon is at most its length $\ell$, and its second-level increments have norm at most the square of the length traversed) and $|A_j|=2a_j^2$, so~\eqref{eq:criterion} holds. In each construction below we add finitely many squares of the same shape with left vertex at a rational point of the spine, all hit first at that vertex, so $\cX_N\in\cR$, and the identity on the original loops shows $d(\cL,\cL_N)\le\delta_N$ for every $\delta_N$ larger than the added durations~\cite[(7)]{BS26}. Then $\dR(\cX,\cX_N)$~\cite[\S4.2]{BS26} is at most this, plus the total added duration, plus the largest diameter of an added square (which bounds the change in $\omega_\delta$ for every $\delta$).
+
+(1) Add $N$ counterclockwise squares with left vertices $k/(N+1)$, $1\le k\le N$, half-diagonal $r=(2N)^{-1/2}$ and duration $N^{-2}$. Then $\dR(\cX,\cX_N)\le N^{-2}+N^{-1}+2r\to0$ and the added $p$-energy is at most $N(4\sqrt2r)^p\to0$. Each added square has area $2r^2=1/N$; the loop increments are central, so the terminal increments are $\bG_{0,1}(0,(\sum_jA_j+1)J)$ and $\bG_{0,1}(0,(\sum_jA_j)J)$, whose second levels differ by $J$, whatever $\lambda_N$ is.
+
+(2) Let $\omega$ be the modulus of continuity of the first level $y$ of $\widehat Y$ on $[0,1]$ (its physical time is already $[0,1]$). Add $N$ counterclockwise squares with left vertices $k/(N+1)$, half-diagonal $r=N^{-1/p}$ and a common duration $\tau_N\le N^{-2}$ chosen with $\omega(\tau_N)\le r$. In normalised time $\widehat Y_N$ moves from the left to the right vertex of the $k$-th added square during an interval $[s_k,u_k]$ of length $\tau_N/(2(1+N\tau_N+\lambda_N))\le\tau_N$; these intervals are disjoint, $|y_{N;s_k,u_k}|=2r$ and $|y_{s_k,u_k}|\le r$. Hence $\|y_N-y\|_p^p\ge Nr^p=1$, while $\dR(\cX,\cX_N)\le\tau_N+N\tau_N+2r\to0$.
+
+(3) Let $N=m$ be even and add $m$ blocks of $m$ squares, the squares of block $b$ oriented with sign $(-1)^{b+1}$, each of area $\delta/m$ with $\delta=m^{-1/q}$ (half-diagonal $s=(\delta/(2m))^{1/2}$) and duration $m^{-4}$, with distinct rational left vertices increasing with the block and the position in the block. Then $\dR(\cX,\cX_m)\le m^{-4}+m^{-2}+2s\to0$, the added $p$-energy is at most $m^2(4\sqrt2s)^p=O(m^{1-q})\to0$, and the added areas sum to zero, so the terminal increments agree. On the physical clock of $(\cX_m,\lambda_m)$ compare $\bY^G=\widehat Y_m$ ($G$ all loops) with $\bY^F$ ($F$ the original loops, the added slots paused). The values of $C_E$ at the right ends of the last slots of the blocks change by $\pm\delta$ from block to block, so $V\ge(m\delta^q)^{1/q}=1$ and $\|\YY^G-\YY^F\|_q\ge1$ by Theorem~\ref{thm:deletion}. The path $\bY^F$ is the attachment of the datum consisting of the spine, $\lambda_m$, the original loops and constant loops of duration $m^{-4}$ at the added vertices; Theorem~\ref{thm:moving} applies to it (the clock measures converge in total variation since $\lambda_m+m^{-2}\to0$, the original loops are matched to themselves, and the constant loops have $h=A=0$), so $\rho_p(\bY^F,\widehat Y)\to0$ and $\|\YY_m-\YY\|_q\ge1-o(1)$. Finally, the formula for the second-level difference in the proof of Theorem~\ref{thm:deletion} bounds $\sup_{s\le t}|\YY^G_{s,t}-\YY^F_{s,t}|$ by $2(4\sqrt2s)^2+\delta+8\sqrt2s(1+\mathrm{diam})$, where $\mathrm{diam}\le1$ bounds the diameters of all loops and $1$ bounds the spine increments, and the first levels differ by at most $4s$; both tend to zero, and so does $\rho_p(\bY^F,\widehat Y)$. Moreover $\|y^G-y^F\|_p\le2u\to0$ by~\eqref{eq:deletion}, and $\rho_p(\bY^F,\widehat Y)\to0$, so the first levels converge in $p$-variation.
+\end{proof}
+
+All configurations in Proposition~\ref{prop:obstruction} lie in $\cR$, and their first levels converge uniformly by~\cite[Theorem~4.11]{BS26} when $\lambda_N\to0$. The examples are elementary; they show that the unadapted $\dR$, in any cusp, controls neither the $p$-variation of the first level nor the second level, and that an adapted distance has to control the $q$-variation of the chronological area function, not just the terminal area, the uniform distance and the added $p$-energy.
+
+\section{The Brownian coupling}\label{sec:brownian}
+
+From now on $(\gamma,\cL)$ and $W=\Xi(\gamma,\cL)$ are as in~\cite[Theorem~1.5]{BS26} with $D$ the unit disk: $\gamma$ has duration $t_\gamma$ in its natural parametrisation and $W$ is a standard planar Brownian motion (generator $\frac12\Delta$) started at $0$ and stopped at its exit time $T=\tau_D$. The hit loops are indexed by $j\in H$, with durations $t_j$, first-hit parameters $\sigma_j$, temporal roots $\theta_j\in(0,t_j)$ and physical slots $I_j=(T_j,T_j+t_j)$, $T_j=\sum_{i\prec j}t_i$; by~\cite[Theorem~1.5 and Proposition~5.1]{BS26}, almost surely $(\gamma,\cL)\in\cR$, $\sum_jt_j=T$ and $W(T_j+v)=\ell_j(\theta_j+v\bmod t_j)$ for $v\in[0,t_j]$. Write $S_r=\{z:d(z,S)\le r\}$ and $|\cdot|$ for Lebesgue measure.
+
+\begin{lemma}[Small durations]\label{lem:small}
+Let $S\subset\R^2$ be compact with $|S_r|\le Cr^{2-d}$ for $0<r\le1$, some $d<2$, and let $\cL$ be a Brownian loop soup of intensity $c$ in a domain $D'$, with rooted loop measure $\int_0^\infty\int_{D'}(2\pi t^2)^{-1}\Pb_{t,x,x}\,dx\,dt$ restricted to loops in $D'$~\cite[\S1.2]{BS26}. For $a>d/2$ and $0<\varepsilon\le1$,
+\begin{equation}\label{eq:small}
+ \E\Big[\sum_{\ell\in\cL:\ \ell\cap S\ne\emptyset,\ t_\ell\le\varepsilon}t_\ell^a\Big]\le C_{S,a}\,\varepsilon^{a-d/2}.
+\end{equation}
+If $D'$ is bounded, then almost surely $\sum_{\ell\cap S\ne\emptyset}t_\ell^a<\infty$ for every $a>d/2$.
+\end{lemma}
+
+\begin{proof}
+Write a loop of duration $t$ rooted at $x$ as $x+\sqrt t\,b$ with $b$ a standard bridge and $R=\sup|b|$. If it meets $S$ then $x\in S_{\sqrt tR}$, and $|S_\rho|\le C'(\rho^{2-d}+\rho^2)$ for all $\rho>0$ by compactness. Campbell's formula bounds the left side of~\eqref{eq:small} by $\frac{c}{2\pi}\int_0^\varepsilon t^{a-2}C'(t^{1-d/2}\E R^{2-d}+t\E R^2)\,dt\le C\varepsilon^{a-d/2}$. If $D'$ is bounded, the expected number of loops of duration larger than $1$ is at most $c|D'|\int_1^\infty(2\pi t^2)^{-1}dt<\infty$; with~\eqref{eq:small} for $\varepsilon=1$ this gives the last claim, simultaneously for all $a>d/2$ by monotonicity in $a$ of $\sum_{t_\ell\le1}t_\ell^a$.
+\end{proof}
+
+By~\cite[\S5.1]{BS26} the range of $\gamma$ has upper Minkowski dimension $5/4$ almost surely (this is asserted there without proof; Theorem~\ref{thm:brownian} uses only that it is $<2$, while the upper box dimension in Proposition~\ref{prop:dim} and the exponent in Corollary~\ref{cor:sle} use the value $5/4$). Hence the hypothesis of Lemma~\ref{lem:small} holds for every $d\in(5/4,2)$, with a constant depending on $\gamma$; since $\gamma$ is independent of $\cL$ we may apply the lemma conditionally on $\gamma$.
+
+\emph{Canonical lifts.} A two-dimensional continuous semimartingale $Z$ has the Stratonovich lift $\bZ_{s,t}=(Z_{s,t},\int_s^tZ_{s,v}\otimes\circ dZ_v)$, with L\'evy area $\lv^Z_{s,t}=\frac12\int_s^tZ_{s,v}\wedge dZ_v$, the It\^o and Stratonovich forms agreeing because the bracket is symmetric. The stopped Brownian motion $W$ is a semimartingale in its own filtration, and a Brownian bridge $b$ of duration $t$ is one on the closed interval $[0,t]$, since its drift $(b_t-b_v)/(t-v)$ is integrable up to $t$ by the H\"older continuity of $b$ at $t$. For a loop $\ell$ of the soup with root $\theta\in(0,t_\ell)$, its \emph{rerooted canonical lift} is the Chen concatenation of the Stratonovich lifts of $\ell$ on $[\theta,t_\ell]$ and on $[0,\theta]$, run in time; let $\bL_j$ denote this lift for the $j$-th hit loop, as a path on $[0,1]$ after linear rescaling, and $h_j,A_j$ the quantities of Definition~\ref{def:common}. Let $\bW$ be the Stratonovich lift of $W$ on $[0,T]$.
+
+\begin{lemma}[Identification on slots]\label{lem:slots}
+Almost surely, for every $j\in H$ the restriction of $\bW$ to $\bar I_j$ is $\bL_j$ run linearly through $\bar I_j$.
+\end{lemma}
+
+\begin{proof}
+For a continuous path $z$ on $[0,t_z]$, extended constantly beyond $t_z$ as in~\cite[(1)]{RV07}, and $\delta>0$ put
+\[
+ H_\delta(z;s,t)=\frac1{2\delta}\int_s^t(z_u-z_s)\wedge(z_{u+\delta}-z_u)\,du
+ =G_\delta(z;t)-G_\delta(z;s)-\tfrac12\,z_s\wedge\big(Q_\delta(z;t)-Q_\delta(z;s)\big),
+\]
+where $G_\delta(z;t)=\frac1{2\delta}\int_0^tz_u\wedge(z_{u+\delta}-z_u)\,du$ and $Q_\delta(z;t)=\frac1\delta\int_0^t(z_{u+\delta}-z_u)\,du\to z_t-z_0$ uniformly. $G_\delta$ is half the difference of the forward integrals $I^-(\delta,z^1,dz^2)$ and $I^-(\delta,z^2,dz^1)$ of~\cite[(2)]{RV07}. For a continuous semimartingale these converge in probability, uniformly in $t$, to the It\^o integrals~\cite[Propositions~6 and~10 and Remark~12(3)]{RV07}, so $H_\delta(z;s,t)\to\lv^z_{s,t}$ uniformly in $s\le t$, in probability. This applies to $W$ and, under $\Pb_{t,x,x}$, to each bridge.
+
+Fix a measurable version of the It\^o integral on path space and, for $\eta>0$, $k\ge1$, let $N_{k,\eta,\delta}$ count the loops $\ell\in\cL$ with $t_\ell>1/k$ for which $\sup_{s\le t}|H_\delta(\ell;s,t)-\lv^\ell_{s,t}|>\eta$. By Campbell's formula $\E N_{k,\eta,\delta}=\int_{1/k}^\infty\int_D(2\pi t^2)^{-1}\Pb_{t,x,x}(\cdots)\,dx\,dt$, which tends to zero as $\delta\to0$ by dominated convergence, since the inner integral is at most $|D|(2\pi t^2)^{-1}=(2t^2)^{-1}$. Choose $\delta_m\downarrow0$ with $\E N_{k,1/m,\delta_m}\le2^{-m}$ for $k\le m$ and with the probability that $\sup_{0\le s\le t\le m}|H_{\delta_m}(W;s,t)-\lv^W_{s,t}|>1/m$ at most $2^{-m}$. By the Borel--Cantelli lemma, almost surely $H_{\delta_m}\to\lv$ uniformly for $W$ and for every loop of the soup at once.
+
+On this event fix $j$ and let $T_j<s<t<T_j+t_j-\theta_j$. For $\delta<T_j+t_j-\theta_j-t$ the integrands coincide under the shift $u\mapsto u-T_j+\theta_j$, so $H_\delta(W;s,t)=H_\delta(\ell_j;s-T_j+\theta_j,t-T_j+\theta_j)$, and in the limit $\lv^W_{s,t}=\lv^{\ell_j}_{s-T_j+\theta_j,\,t-T_j+\theta_j}$. By continuity this extends to the closed first piece of the slot, and in the same way to the second piece $[T_j+t_j-\theta_j,T_j+t_j]$, which corresponds to $\ell_j$ on $[0,\theta_j]$. The first levels agree, and geometric second levels are determined by the first level and the L\'evy area, so Chen's identity at $T_j+t_j-\theta_j$ completes the proof.
+\end{proof}
+
+\begin{theorem}\label{thm:brownian}
+Almost surely the following hold for every $p\in(2,3)$.
+\begin{enumerate}
+\item $\gamma$ has finite $r$-variation for some $r<2$; let $\bG$ be its Young lift, after rescaling its parameter to $[0,1]$.
+\item $\sum_{j\in H}h_j^p<\infty$ and $\sum_{j\in H}|A_j|<\infty$.
+\item Let $\kappa$ be the attachment datum with spine $\bG$, $\lambda=0$, first hits $\sigma_j/t_\gamma$, durations $t_j$, loop lifts $\bL_j$ and the order of first hits. Then $\Xih(\kappa)=\bW$. In particular
+\begin{equation}\label{eq:area}
+ \lv^W_{0,T}=\lv^{\bG}_{0,1}+\sum_{j\in H}A_j ,
+\end{equation}
+the L\'evy area of $W$ over its lifetime is the Young area $\frac12\int(\gamma-\gamma(0))\wedge d\gamma$ of the spine plus the absolutely convergent sum of the signed areas of the hit loops.
+\item For every increasing sequence of finite sets $F_n\uparrow H$ and every $\lambda_n>0$ with $\lambda_n\to0$, let $\kappa_n$ be the datum with spine $\bG$, spine time $\lambda_n$ and the loops of $F_n$. Then $\rho_p(\widehat Y_{\kappa_n},\widehat Y_\kappa)\to0$, and the stopped paths $\Xih(\kappa_n)(\cdot\wedge\tau_n)$ converge to $\bW(\cdot\wedge T)$ in $\rho_p$ on every horizon $T^*\ge\sup_n\tau_n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix $d\in(5/4,2)$. For rational $\alpha<1/2$ the Brownian rough path is $\alpha$-H\"older~\cite[Theorem~16]{FV05}: there is an almost surely finite $H_\alpha$ with $|W_{u,v}|\le H_\alpha|v-u|^\alpha$ and $|\WW_{u,v}|\le H_\alpha^2|v-u|^{2\alpha}$ for $0\le u\le v\le T$ (the lift of the stopped motion is the stopped lift of the motion, which has the law of the enhanced Brownian motion stopped at its exit time). Work on the intersection of these events, the events of Lemma~\ref{lem:small} (for $S$ the range of $\gamma$), of Lemma~\ref{lem:slots} and of~\cite[Theorem~1.5 and Proposition~5.1]{BS26}. Everything below is deterministic on this event, which does not depend on $p$.
+
+Given $p$, choose rational $\alpha\in(\max(1/p,d/4),1/2)$ and $r\in(\max(1,d/(2\alpha)),2)$, so that $\alpha p>1$ and $d/2<\alpha r<2\alpha<1$. Let $c$ be the spine clock $t\mapsto\sigma_{\cX,0}(t)$ of~\cite[\S2.5]{BS26}, so $W=\gamma\circ c$ on $K=[0,T]\setminus\bigcup_jI_j$. Since $\sum_jt_j=T$, $K$ is Lebesgue-null and the length of an interval with endpoints in $K$ is the sum of the durations of the slots it contains.
+
+\emph{(1)} Let $u<v$ be in $K$ and $c(u)=x_0<\dots<x_m=c(v)$. Put $t_0=u$, $t_m=v$ and $t_i=\min c^{-1}(x_i)$ for $0<i<m$; then $t_i\in K$ (a point of a slot is preceded by the left end of that slot, with the same clock value), the $t_i$ increase, and $\gamma_{x_{i-1},x_i}=W_{t_{i-1},t_i}$. By the H\"older bound and subadditivity of $x\mapsto x^{\alpha r}$,
+\begin{equation}\label{eq:spine}
+ \|\gamma\|_{r;[c(u),c(v)]}^r\le H_\alpha^r\sum_{i}\Big(\sum_{I_j\subset(t_{i-1},t_i)}t_j\Big)^{\alpha r}\le H_\alpha^r\sum_{I_j\subset(u,v)}t_j^{\alpha r}.
+\end{equation}
+With $u=0$, $v=T$ and Lemma~\ref{lem:small} ($\alpha r>d/2$) this is finite, and Lemma~\ref{lem:young} gives $\bG$.
+
+\emph{(2)} By Lemma~\ref{lem:slots} and the H\"older bounds, superadditivity of $x\mapsto x^{\alpha p}$ ($\alpha p>1$) gives $\|\ell_j\|_p^p\le H_\alpha^pt_j^{\alpha p}$ and $\|\LL_j\|_q^q\le H_\alpha^{p}t_j^{\alpha p}$, so $h_j\le H_\alpha t_j^\alpha$, and $|A_j|\le H_\alpha^2t_j^{2\alpha}$. Since $\alpha p>1$ and $2\alpha>d/2$, Lemma~\ref{lem:small} gives~\eqref{eq:criterion}.
+
+\emph{(3)} By (2) and by the full support of $m_\kappa$ shown in (4), $\kappa$ is an attachment datum. Let $\bY^G$, $G\subset H$ finite, be the paths of Definition~\ref{def:common} on the physical clock of $\kappa$; by Corollary~\ref{cor:criterion} they converge to $\bY^H=\Xih(\kappa)$. Let $u<v$ be in $K$. The slots of $G$ inside $(u,v)$ cut $[u,v]$ into retained slots and gaps $g_1,\dots,g_n$, closed intervals with endpoints in $K$. On a retained slot $\bY^G$ and $\bW$ coincide by Lemma~\ref{lem:slots}, and on every piece their first levels coincide. By Chen's identity the second levels over $[u,v]$ are the sums of the second levels of the pieces plus cross terms of first levels, which agree, so
+\[
+ |\YY^G_{u,v}-\WW_{u,v}|\le\sum_i\big(|\YY^G_{g_i}|+|\WW_{g_i}|\big).
+\]
+With $|g_i|=\sum_{I_j\subset g_i}t_j$, concavity gives $\sum_i|\WW_{g_i}|\le H_\alpha^2\sum_i|g_i|^{2\alpha}\le H_\alpha^2\sum_{j\notin G}t_j^{2\alpha}$. On $g_i$, $\bY^G$ follows the spine, so by Lemma~\ref{lem:young},~\eqref{eq:spine} and $\sum_ix_i^{2/r}\le(\sum_ix_i)^{2/r}$,
+\[
+ \sum_i|\YY^G_{g_i}|\le C_r\sum_i\|\gamma\|_{r;c(g_i)}^2\le C_rH_\alpha^2\Big(\sum_{j\notin G}t_j^{\alpha r}\Big)^{2/r}.
+\]
+Both bounds tend to zero as $G\uparrow H$, so $\bY^H_{u,v}=\bW_{u,v}$ for $u,v\in K$. A general increment is the product of at most two partial slot increments and one increment between points of $K$, so $\bY^H=\bW$. Formula~\eqref{eq:area} is~\eqref{eq:Kincrement} for $[0,T]$, using $\WW_{0,T}=\frac12W_{0,T}\otimes W_{0,T}+\lv^W_{0,T}J$.
+
+\emph{(4)} Apply Theorem~\ref{thm:moving} with the identity matching and $G_k=F_k$. The clock measures $m_{\kappa_n}=\lambda_n\mathrm{Leb}+\sum_{j\in F_n}t_j\delta_{\sigma_j/t_\gamma}$ have full support since $\lambda_n>0$, and they converge to $m_\kappa$ in total variation, $\|m_{\kappa_n}-m_\kappa\|=\lambda_n+\sum_{j\notin F_n}t_j$. The atoms of $m_\kappa$ are distinct and interior and the first hits are dense by conditions (iii)--(v) of $\cR$~\cite[\S2.3 and Definition~3.1]{BS26}, so $m_\kappa$ has full support. The tails in~(H3) are at most $\sum_{j\in H\setminus F_k}(h_j^p+|A_j|)\to0$. Finally $\widehat Y_\kappa$ is $\bW$ with time normalised by $T=\tau$.
+\end{proof}
+
+Part (1) for chordal SLE$_\kappa$, $\kappa\le4$, is due to Werness~\cite[Theorem~1.1 and \S4.1]{Wer12}; the argument above is independent of it and gives the localised bound~\eqref{eq:spine}, which is what the comparison in (3) uses.
+
+\begin{proposition}[Lattice approximations]\label{prop:lattice}
+On the probability space of~\cite[Theorem~5.4]{BS26} for the unit disk, let $\mathbf S_n$ be the canonical lift of the piecewise linear path\[\phi_n(S^{nD})=\Xi\big(\phi_n^*(\gamma^{nD}),\phi_n(\mathbb L^{nD}),\lambda_n,B^n\big)\]of~\cite[(15)]{BS26}, held constant after its lifetime, and $\bW$ the Stratonovich lift of $W$, held constant after $T$. For every $T^*>0$ and $\eta\in(1/3,1/2)$, the $\eta$-H\"older rough path distance between $\mathbf S_n$ and $\bW$ on $[0,T^*]$ tends to zero in probability; in particular so does $\rho_p$ for $p>1/\eta$.
+\end{proposition}
+
+\begin{proof}
+Fix $\eta<\eta'<1/2$. Enlarge the probability space so that $S^{nD}$ is the stopped part of an unstopped simple random walk, let $Z_n(t)=n^{-1}S(2n^2t)$ be the rescaled unstopped walk and $\bZ_n$ its canonical lift, and let $\tau_n$ be the lifetime of $\phi_n(S^{nD})$, so that $\mathbf S_n=\bZ_n(\cdot\wedge\tau_n)$. The increments $\sqrt2$ times a step of simple random walk are i.i.d., centred, with identity covariance and all moments, so by~\cite[Theorem~1]{BFH09} (and Brownian scaling for the horizon) $\bZ_n$ converges in law to enhanced Brownian motion $\mathbf B$ in the space of geometric $\eta'$-H\"older rough paths on $[0,T^*]$. By~\cite[Theorem~5.4]{BS26}, $\phi_n(S^{nD})\to W$ almost surely in the metric $d_\infty$ of~\cite[\S1.2]{BS26}, which includes the lifetimes, so $\tau_n\to T$. Stopping does not increase H\"older norms, so the family $(\bZ_n,\tau_n,\mathbf S_n,\bW)$ is tight, and along any subsequence a further subsequence converges in law to some $(\mathbf B,\tau',\mathbf S,\bW')$; interpolation between uniform convergence and the uniform $\eta'$-H\"older bound gives convergence in the $\eta$-H\"older rough path metric, and the map $(\bZ,t)\mapsto\bZ(\cdot\wedge t)$ is continuous at continuous paths, so $\mathbf S=\mathbf B(\cdot\wedge\tau')$. The first levels satisfy $B(\cdot\wedge\tau')=W'$ almost surely, where $(W',\bW')$ has the law of $(W,\bW)$; so $\tau'$ is the exit time of $W'$ from $D$, which is the exit time of $B$, and $\mathbf S$ is enhanced Brownian motion stopped at its exit time. The construction in the proof of Lemma~\ref{lem:slots} gives a deterministic sequence $\delta_m$ and a measurable map $\Lambda$ (the limit of $H_{\delta_m}$ where it exists) with $\bW=\Lambda(W)$ almost surely. Since $(B(\cdot\wedge\tau'),\mathbf S)$ and $(W',\bW')$ both have the law of $(W,\bW)$, $\mathbf S=\Lambda(B(\cdot\wedge\tau'))=\Lambda(W')=\bW'$ almost surely. So every subsequential limit in law of $(\mathbf S_n,\bW)$ is concentrated on the diagonal, and the distance tends to zero in probability.
+\end{proof}
+
+The proof of Proposition~\ref{prop:lattice} uses only the convergence of the output paths; unlike Theorem~\ref{thm:brownian}, it does not identify the lift through the spine and the individual loops.
+
+\begin{proposition}[Spine times]\label{prop:dim}
+Almost surely the set $K=[0,T]\setminus\bigcup_jI_j$ of times at which $W$ traverses the spine (that is, is not inside a loop excursion) has Hausdorff, lower box and upper box dimension $5/8$.
+\end{proposition}
+
+\begin{proof}
+$W(K)$ is the range of $\gamma$ (although $W$ also visits this range at times outside $K$), because $c$ maps $K$ onto $[0,t_\gamma]$ and $W=\gamma\circ c$ on $K$; it has Hausdorff dimension $5/4$~\cite[\S1.2]{BS26}, which rests on the main (unnumbered) theorem of Beffara~\cite{Bef08}. Since $W$ is $\alpha$-H\"older for every $\alpha<1/2$, $\dim_HW(K)\le\dim_HK/\alpha$, so $\dim_HK\ge5/8$. For $a\in(5/8,1)$, the $\delta$-neighbourhood of $K$ in $\R$ has length at most $2\delta+\sum_j\min(t_j,2\delta)\le2\delta+(2\delta)^{1-a}\sum_jt_j^a$, and $\sum_jt_j^a<\infty$ by Lemma~\ref{lem:small} with $d\in(5/4,2a)$; so the upper box dimension is at most $a$.
+\end{proof}
+
+Kaufman's dimension doubling theorem~\cite{Kau69} gives the Hausdorff dimension directly.
+
+\section{The area discarded by a duration cutoff along \texorpdfstring{SLE$_2$}{SLE2}}\label{sec:sle}
+
+Let $D$ be a bounded domain and $S\subset\bar D$ a compact connected set of positive diameter, and let $\cL$ be a Brownian loop soup of intensity $c$ in $D$, independent of $S$. For $k\ge0$ let $g_k(t)\,dt$ be the intensity, at durations in $dt$, of the mark $|A_\ell|^k$ over loops meeting $S$ ($A_\ell$ the signed area, the mark being $1$ if $k=0$). By Brownian scaling $A(x+\sqrt t\,b)=tA(b)$, so
+\[
+ g_k(t)=\frac{c}{2\pi}\,t^{k-2}\int_D\E\big[|A(b)|^k\,1\{x+\sqrt t\,b\text{ meets }S,\ x+\sqrt t\,b\subset D\}\big]\,dx .
+\]
+The area $A(b)=-\int_0^1Y\,dX$ of a standard bridge $b=(X,Y)$ is conditionally Gaussian given $Y$ with variance at most $\sup|Y|^2$ (see the proof of Theorem~\ref{thm:segment}), so it has moments of all orders.
+
+\begin{lemma}\label{lem:intensity}
+Suppose $|S_r|\le Cr^{2-d}$ for $0<r\le1$, and that a compact $S_0\subset S\cap D$ satisfies $|(S_0)_r|\ge c_0r^{2-d'}$ for $0<r\le1$, with $0<d'\le d<2$. There are $t_0>0$ and $0<c_k\le C_k<\infty$ with $c_kt^{k-1-d'/2}\le g_k(t)\le C_kt^{k-1-d/2}$ for $0<t\le t_0$.
+\end{lemma}
+
+\begin{proof}
+The upper bound follows as in Lemma~\ref{lem:small}, with the mark $|A(b)|^k$ inside the expectation and the finite joint moments of $|A(b)|$ and $R$. For the lower bound fix $x\in(S_0)_{\sqrt t}$, with $t$ so small that $16\sqrt t<\mathrm{diam}\,S$ and $6\sqrt t<d(S_0,\partial D)$. Some point of $S$ is within $\sqrt t$ of $x$ and some point $z$ is farther than $8\sqrt t$, so by connectedness there is $y\in S$ with $|y-x|=2\sqrt t$. In coordinates $w\mapsto(w-x)/\sqrt t$, let $\varphi$ parametrise counterclockwise, over $[0,1]$, the circle of radius $2$ about $\hat y=(y-x)/\sqrt t$ starting at $0$, and let $E$ be the event that $\sup_u|b_u-\varphi(u)|<1/2$ and $A(b)\ge1$. On $E$ the loop stays in the annulus $\{3/2<|w-\hat y|<5/2\}$, so its winding number about $\hat y$ is $1$, while about $\hat z=(z-x)/\sqrt t$, at distance more than $6$ from $\hat y$, it is $0$. Winding numbers are constant on connected sets avoiding the loop, so the loop meets $S$; it lies within $5.5\sqrt t$ of $S_0$, hence in $D$. By rotation invariance $\Pb(E)$ does not depend on the direction of $\hat y$.
+
+$\Pb(E)>0$: choose $m$ such that the closed polygon $P$ with vertices $\varphi(i/m)$ is within $1/8$ of $\varphi$ and has area larger than $2$, and $\epsilon\le1/16$ so small that every polygon with vertices within $\epsilon$ of those of $P$ has area larger than $1$. Let $E_1$ be the event that $|b_{i/m}-\varphi(i/m)|<\epsilon$ for $0<i<m$ and that each piece $b|_{[(i-1)/m,i/m]}$ stays within $\epsilon$ of the segment joining its endpoints. The knots have a positive Gaussian density and, given them, the pieces minus their chords are independent bridges from $0$ to $0$, each staying within $\epsilon$ with positive probability, so $\Pb(E_1)>0$; and on $E_1$, $\sup|b-\varphi|<1/4$. By Chen's identity $A(b)=A(Q)+\sum_iA_i$, where $Q$ is the polygon of knots and $A_i$ the L\'evy area of the $i$-th piece. Given the knots, reflecting the $i$-th piece across the line through its endpoints preserves its conditional law and $E_1$ and changes the sign of $A_i$ (an orientation-reversing isometry negates L\'evy areas); the pieces are conditionally independent, so $\sum_iA_i$ is conditionally symmetric and $\Pb(E_1\cap\{A(b)\ge A(Q)\})\ge\Pb(E_1)/2>0$. As $A(Q)>1$ on $E_1$, $\Pb(E)>0$.
+
+Since $|A(b)|\ge1$ on $E$, $g_k(t)\ge\frac c{2\pi}t^{k-2}\,\Pb(E)\,|(S_0)_{\sqrt t}|\ge c_kt^{k-1-d'/2}$.
+\end{proof}
+
+\begin{theorem}\label{thm:discarded}
+Under the hypotheses of Lemma~\ref{lem:intensity} let $Z_\varepsilon=\sum_{\ell\cap S\ne\emptyset,\,t_\ell\le\varepsilon}A_\ell$ and $v_\varepsilon=\Var Z_\varepsilon$. For $0<\varepsilon\le t_0$:
+\begin{enumerate}
+\item the sum defining $Z_\varepsilon$ converges absolutely, $\E Z_\varepsilon=0$, $c\,\varepsilon^{1-d'/2}\le\E\sum_{t_\ell\le\varepsilon}|A_\ell|\le C\varepsilon^{1-d/2}$ and $c\,\varepsilon^{2-d'/2}\le v_\varepsilon\le C\varepsilon^{2-d/2}$;
+\item if $3d'>2d$, then $Z_\varepsilon/\sqrt{v_\varepsilon}$ converges in law to a standard Gaussian as $\varepsilon\to0$;
+\item if $d'=d$, then almost surely $\sum_{\varepsilon\le t_\ell\le1}t_\ell^{d/2}\asymp\log(1/\varepsilon)$ and $\sum_{t_\ell\le\varepsilon}|A_\ell|\asymp\varepsilon^{1-d/2}$ as $\varepsilon\to0$, with random constants; in particular~\eqref{eq:small} fails at $a=d/2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By Campbell's formula $\E\sum_{t_\ell\le\varepsilon}|A_\ell|=\int_0^\varepsilon g_1$ and $v_\varepsilon=\int_0^\varepsilon g_2$; insert Lemma~\ref{lem:intensity}. Time reversal of loops preserves the loop measure and the event of meeting $S$ and negates areas, so $\E Z_\varepsilon=0$. (2) The exponential formula for Poisson processes and $\int|A|\,d\nu<\infty$ give $\log\E e^{iuZ_\varepsilon/\sqrt{v_\varepsilon}}=\int(e^{iuA/\sqrt{v_\varepsilon}}-1-iuA/\sqrt{v_\varepsilon})\,d\nu=-u^2/2+O(|u|^3v_\varepsilon^{-3/2}\int_0^\varepsilon g_3)$, and $v_\varepsilon^{-3/2}\int_0^\varepsilon g_3\le C\varepsilon^{3-d/2-3(2-d'/2)/2}=C\varepsilon^{3d'/4-d/2}\to0$. (3) For $r=2^{-n}$ the number of loops with durations in $[r/2,r)$ is Poisson with mean $\mu_n=\int_{r/2}^rg_0\asymp r^{-d/2}$, so by Chebyshev's inequality the probability that it differs from $\mu_n$ by more than $\mu_n/2$ is at most $4/\mu_n$, which is summable. Likewise the sum of $|A_\ell|$ over the band has mean $\asymp r^{1-d/2}$ and variance $\asymp r^{2-d/2}$, so relative deviations larger than $1/2$ have probabilities $O(r^{d/2})$, again summable. By the Borel--Cantelli lemma all sufficiently small bands are within these factors; each contributes a quantity of order one to $\sum t_\ell^{d/2}$ and of order $r^{1-d/2}$ to $\sum|A_\ell|$, and summing over bands gives the claims.
+\end{proof}
+
+\begin{corollary}[The SLE$_2$ spine]\label{cor:sle}
+Let $(\gamma,\cL)$ be as in Section~\ref{sec:brownian} and $Z_\varepsilon$ the sum of the signed areas of the hit loops of duration at most $\varepsilon$. Almost surely, conditionally on $\gamma$, $\E[Z_\varepsilon\mid\gamma]=0$,
+\[
+ \Var(Z_\varepsilon\mid\gamma)=\varepsilon^{11/8+o(1)},\qquad \E\Big[\sum_{t_j\le\varepsilon}|A_j|\ \Big|\ \gamma\Big]=\varepsilon^{3/8+o(1)},
+\]
+and $Z_\varepsilon/\Var(Z_\varepsilon\mid\gamma)^{1/2}$ converges in law to a standard Gaussian. If moreover $|S_r|\le Cr^{3/4}$ for the range $S$ of $\gamma$ and $|(S_0)_r|\ge c_0r^{3/4}$ for some arc $S_0=\gamma[0,s]$, $s<t_\gamma$, then $\Var(Z_\varepsilon\mid\gamma)\asymp\varepsilon^{11/8}$, the expected absolute area is $\asymp\varepsilon^{3/8}$, and part~(3) of Theorem~\ref{thm:discarded} holds with $d=5/4$.
+\end{corollary}
+
+\begin{proof}
+$S$ is compact and connected, contains $0$ and a point of $\partial D$, and has upper Minkowski dimension $5/4$~\cite[\S5.1]{BS26}, so $|S_r|\le r^{2-d}$ for small $r$ and every $d>5/4$. Its Hausdorff dimension is $5/4$~\cite[\S1.2]{BS26}, and $S$ minus its endpoint is the increasing union of the arcs $\gamma[0,t_\gamma-1/k]$, which are compact subsets of $D$; by countable stability, for every $d'<5/4$ one of them has Hausdorff dimension larger than $d'$, hence lower box dimension larger than $d'$, hence $|(S_0)_r|\ge r^{2-d'}$ for small $r$. Apply Theorem~\ref{thm:discarded} conditionally on $\gamma$ with $d=5/4+\epsilon$ and $d'=5/4-\epsilon$ for every small $\epsilon>0$ ($3d'>2d$ holds). The conditional statement is Theorem~\ref{thm:discarded} with $d=d'=5/4$.
+\end{proof}
+
+The additional hypotheses hold if the whole range of $\gamma$ has finite upper Minkowski content of dimension $5/4$ and a proper initial arc has positive lower content. Berestycki and Sauzedde parametrise $\gamma$ by its $5/4$-dimensional Minkowski content~\cite[\S1.2 and proof of Theorem~6.15]{BS26}, citing Lawler and Rezaei~\cite[Theorem~1.1]{LR15}, whose statement concerns chordal SLE on bounded time intervals; the transfer to the whole radial trace up to its endpoint on $\partial D$ is not established here, so the exact order is stated conditionally. The same caveat applies to the upper bound $|S_r|\le r^{2-d}$, $d>5/4$, for the whole trace used in Corollary~\ref{cor:sle} and in the upper box bound of Proposition~\ref{prop:dim}. The constant in $\varepsilon^{11/8}$ is not determined here.
+
+\section{Exact variance at a straight segment}\label{sec:segment}
+
+\begin{theorem}\label{thm:segment}
+Let $\Sigma=[0,L]\times\{0\}$, let $\cL$ be a Brownian loop soup of intensity $c$ in the plane, and $S_\varepsilon=\sum_{\ell\cap\Sigma\ne\emptyset,\,t_\ell\le\varepsilon}A_\ell$. The sum converges absolutely, $\E S_\varepsilon=0$, and as $\varepsilon\to0$
+\[
+ \Var S_\varepsilon=\frac{cL}{32\sqrt{2\pi}}\,\varepsilon^{3/2}+O(\varepsilon^2),\qquad
+ \varepsilon^{-3/4}S_\varepsilon\Longrightarrow\mathcal N\Big(0,\frac{cL}{32\sqrt{2\pi}}\Big).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $b=(X,Y)$ be a standard bridge, $A=A(b)$, and $R_x,R_y$ the ranges of $X$ and $Y$. Let $V_t$ be the area of the set of $x$ for which $x+\sqrt t\,b$ meets $\Sigma$. For each admissible vertical translation the horizontal slice of this set is a union of intervals of length $L$ whose left ends span at most $\sqrt tR_x$, so its length lies in $[L,L+\sqrt tR_x]$; the admissible vertical translations form an interval of length $\sqrt tR_y$. Hence
+\[
+ L\sqrt t\,R_y\le V_t\le L\sqrt t\,R_y+tR_xR_y .
+\]
+Campbell's formula gives $\E\sum_{t_\ell\le\varepsilon}|A_\ell|=\frac c{2\pi}\int_0^\varepsilon t^{-1}\E[|A|V_t]\,dt<\infty$, time reversal gives $\E S_\varepsilon=0$, and
+\[
+ \Var S_\varepsilon=\frac c{2\pi}\int_0^\varepsilon\E[A^2V_t]\,dt=\frac{cL\,\E[A^2R_y]}{3\pi}\,\varepsilon^{3/2}+O(\varepsilon^2),
+\]
+with error at most $\frac c{4\pi}\E[A^2R_xR_y]\varepsilon^2$. The third absolute moment of the Poisson integral is\[\frac c{2\pi}\int_0^\varepsilon t\,\E[|A|^3V_t]\,dt=O(\varepsilon^{5/2});\]after scaling by $\varepsilon^{-3/4}$ its contribution to the logarithm of the characteristic function is $O(\varepsilon^{1/4})$, which gives the Gaussian limit once $K_0=\E[A^2R_y]$ is known. We show $K_0=3\sqrt{2\pi}/64$, so that $K_0/(3\pi)=1/(32\sqrt{2\pi})$.
+
+Integration by parts for the closed path gives $A=-\int_0^1Y\,dX$. Write $X_u=\beta_u-u\beta_1$ with a Brownian motion $\beta$ independent of $Y$; then $\int_0^1Y\,dX=\int_0^1Y\,d\beta-\beta_1\int_0^1Y$ is, given $Y$, centred Gaussian with variance $V=\int_0^1Y_u^2\,du-(\int_0^1Y_u\,du)^2=\frac12\int_0^1\!\int_0^1(Y_t-Y_s)^2\,ds\,dt$. So $K_0=\E[R_yV]$. For fixed $s$, the bridge shifted cyclically by $s$ and recentred, $u\mapsto Y_{s+u\bmod1}-Y_s$, is again a standard bridge (its increments are white noise projected onto mean zero, and the cyclic shift preserves this), with the same range. Hence $\E[R_y(Y_t-Y_s)^2]=\E[R_yY_{(t-s)\bmod1}^2]$ and $K_0=\frac12\int_0^1\E[R_yY_u^2]\,du$. By the symmetry $Y\mapsto-Y$, $\E[(-\min Y)Y_u^2]=\E[(\max Y)Y_u^2]$, so
+\[
+ K_0=\int_0^1\E\big[Y_u^2\max Y\big]\,du .
+\]
+
+To evaluate this, let $p_T$ be the one-dimensional heat kernel and consider, for Brownian paths of duration $T$ from $0$ to $0$ weighted by $p_T(0)$, the quantity $\Phi(T)=p_T(0)\int_0^T\E^{(T)}[Y_u^2\max Y]\,du$. Brownian scaling gives $\Phi(T)=K_0T^2/\sqrt{2\pi}$, whose Laplace transform is $2K_0/(\sqrt{2\pi}s^3)$. On the other hand $\max Y=\int_0^\infty1\{\max Y>m\}\,dm$, and by the Markov property at time $u$,
+\[
+ \Phi(T)=\int_0^Tdu\int_\R y^2\,dy\int_0^\infty dm\,\big[p_u(y)p_{T-u}(y)-q^m_u(0,y)q^m_{T-u}(y,0)\big],
+\]
+where $q^m_t(0,y)=(p_t(y)-p_t(2m-y))1\{y<m\}$ is the kernel killed at the level $m\ge0$. The integrand is nonnegative, so Tonelli's theorem allows the Laplace transform in $T$ to be taken inside, turning the convolution in $u$ into a product of resolvents. With $k=\sqrt{2s}$ the free resolvent is $e^{-k|y|}/k$ and the killed one is $(e^{-k|y|}-e^{-k(2m-y)})/k$ for $m>y_+$ and $0$ otherwise. Integrating the difference of the squares in $m$ gives $e^{-2k|y|}(y_++3/(4k))/k^2$, and then
+\[
+ \frac1{k^2}\int_\R y^2e^{-2k|y|}\Big(y_++\frac3{4k}\Big)dy=\frac1{k^2}\Big(\frac3{8k^4}+\frac3{8k^4}\Big)=\frac3{4k^6}=\frac3{32s^3}.
+\]
+Comparing, $K_0=3\sqrt{2\pi}/64$.
+\end{proof}
+
+\begin{remark}\label{rem:segment-numerics}
+The program \texttt{code/k0\_laplace\_symbolic.py} repeats the resolvent computation symbolically (output \texttt{data/k0\_laplace\_symbolic.txt}). The program \texttt{code/k0\_quad.py} evaluates $\int_0^1\E[Y_u^2\max Y]\,du$ by quadrature from the law of $\max Y$ given $Y_u$ and obtains $0.11749820037505$, against $3\sqrt{2\pi}/64=0.11749820037333$ (output \texttt{data/k0\_quad.txt}). The Monte Carlo program \texttt{code/k0\_mc2.py} ($3\cdot10^5$ bridges on $1024$ steps, exact extrema of each Brownian piece) gives $\E[A^2R_y]=0.11695\pm0.00045$, and \texttt{code/var\_segment\_mc.py}, an end-to-end Campbell-formula estimate of $\Var S_\varepsilon/\varepsilon^{3/2}$ for $c=L=1$, $\varepsilon=10^{-4}$, with hits decided geometrically on $1500$-step bridges ($2\cdot10^5$ samples), gives $0.01222\pm0.00018$ against $1/(32\sqrt{2\pi})=0.012467$ (outputs in \texttt{data/}). Both Monte Carlo values lie about $1.2$ and $1.4$ standard errors low, the direction of the discretisation bias (discrete areas and missed crossings).
+\end{remark}
+
+\begin{proposition}\label{prop:spatial}
+In the setting of Theorem~\ref{thm:segment} let $S_\varepsilon(x)$ be the sum of $A_\ell$ over the loops with $t_\ell\le\varepsilon$ that meet $[0,x]\times\{0\}$, so that each loop is counted from the first point of the growing segment that it meets. Then $\varepsilon^{-3/4}S_\varepsilon(\cdot)$ converges in law in $D([0,L])$ to $\sigma\beta$, where $\beta$ is a standard Brownian motion and $\sigma^2=c/(32\sqrt{2\pi})$.
+\end{proposition}
+
+\begin{proof}
+For $0\le a<b\le L$ the increment $S_\varepsilon(b)-S_\varepsilon(a)$ is the sum over the loops that meet $[0,b]\times\{0\}$ but not $[0,a]\times\{0\}$; for disjoint intervals these are disjoint parts of the Poisson process, hence independent, and each has mean zero by time reversal. The area of roots of such loops is $V^{(b)}_t-V^{(a)}_t$, with $V^{(x)}_t$ the quantity of the proof of Theorem~\ref{thm:segment} for length $x$, and lies within $tR_xR_y$ of $(b-a)\sqrt tR_y$; so $\varepsilon^{-3/2}\Var(S_\varepsilon(b)-S_\varepsilon(a))=\sigma^2(b-a)+O(\sqrt\varepsilon)$ uniformly. The third-moment bound for $[0,L]$ bounds every band, so the finite-dimensional distributions converge to those of $\sigma\beta$. For tightness, the fourth cumulant over $[0,L]$ after scaling is $\frac c{2\pi}\varepsilon^{-3}\int_0^\varepsilon t^2\E[A^4V_t]\,dt=O(\varepsilon^{1/2})$. On a grid of mesh $h$, the scaled fourth moments of the band increments sum to the sum of their fourth cumulants plus three times the sum of their squared variances, which is at most the total fourth cumulant plus three times the total variance times the largest band variance, that is $O(\varepsilon^{1/2}+h)$. Within a band, $x\mapsto S_\varepsilon(x)-S_\varepsilon(a)$ has independent centred increments and is a c\`adl\`ag martingale, so Doob's $L^4$ inequality and a union bound give $\Pb(\max_{\text{bands}}\sup|S_\varepsilon(x)-S_\varepsilon(a)|>b\varepsilon^{3/4})\le C_bb^{-4}(h+\varepsilon^{1/2})$. The modulus of continuity at scale $h$ is at most three times this maximum, so the laws are tight in $D([0,L])$ and every limit is continuous~\cite[\S13]{Bil99}; the finite-dimensional limits identify it.
+\end{proof}
+
+\section*{Open problems}
+
+The following questions are, to our knowledge, open; for each we name the step at which the arguments above stop.
+
+\begin{enumerate}
+\item \emph{H\"older topologies and the cusp.} In the setting of Theorem~\ref{thm:brownian}, let $F_n=\{j:t_j\ge\varepsilon_n\}$ with $\varepsilon_n\to0$ and $\lambda_n\to0$. For which pairs $(\varepsilon_n,\lambda_n)$ do the normalised attachments converge to $\bW$ in the $\alpha$-H\"older rough path metric, $\alpha\in(1/3,1/2)$? Is there $\beta>0$ such that $\lambda_n\ge\varepsilon_n^\beta$ suffices, and what is the supremum of such $\beta$? The proofs stop at Lemma~\ref{lem:basic}(1) and the clock lemma: $p$-variation does not increase under reparametrisation, which is used in Step~4 of Theorem~\ref{thm:moving} and in part~(4) of Theorem~\ref{thm:brownian}, but H\"older norms do. Between retained loops a finite attachment crosses a spine stretch of parameter length $\Delta$ in time $\lambda_n\Delta$ (normalised), so its H\"older quotient there is of order $|\gamma_{\sigma,\sigma+\Delta}|/(\lambda_n\Delta)^\alpha$, and a lower bound on $\lambda_n$ in terms of the largest spine gap between retained roots is needed. This is the cusp anticipated in~\cite[\S7]{BS26}.
+\item \emph{A quantitative modulus.} For attachment data put
+\begin{align*}
+ d_*(\kappa,\kappa')={}&\rho_p(\bG,\bG')+|\tau-\tau'|+W_1\Big(\frac{m_\kappa}{\tau},\frac{m_{\kappa'}}{\tau'}\Big)\\
+ &+\inf_\phi\Big[\sum_{j}\big(|\sigma_j-\sigma'_{\phi(j)}|+|t_j-t'_{\phi(j)}|+\rho_p(\bL_j,\bL'_{\phi(j)})\big)+\sum_{\text{unmatched }i}(h_i^p+|A_i|)\Big],
+\end{align*}
+the infimum over partial injections $\phi$ from $H$ to $H'$, the first sum over the domain of $\phi$ and the last over the indices of $H$ and of $H'$ left unmatched by $\phi$. Are there $\beta>0$ and, for each datum $\kappa$ with distinct interior atoms, a constant $C_\kappa$ such that $\rho_p(\widehat Y_{\kappa'},\widehat Y_\kappa)\le C_\kappa\,d_*(\kappa,\kappa')^\beta$ for $d_*(\kappa,\kappa')$ small? If not, which extra regularity of $\bG$ (for instance finite $r$-variation for some $r<p$) gives such a bound? Theorem~\ref{thm:moving} is qualitative at two places: the quantile bracketing of Steps~1 and~2, and the clock lemma (approximation by smooth lifts without a rate). Passing from $\dR$-close configurations to such data adds a third: the continuity of first hits and roots at regular pairs~\cite[Proposition~3.11 and Corollary~3.12]{BS26}, which is proved by topological arguments and has no modulus.
+\item \emph{Uniform tails for the lattice approximations.} For the loop-erased walk, the random walk loop soup and $\lambda_n=\frac{c_*}2n^{-3/4}$ of~\cite[\S5.1]{BS26}, with polygonal lifts, do hypotheses (H1)--(H3) of Theorem~\ref{thm:moving} hold in probability, with the matching of macroscopic loops of~\cite[Theorem~5.4]{BS26}? This would give Proposition~\ref{prop:lattice} with the identification through the spine and the individual loops. The proof stops at three places. (H1) asks for convergence in $\rho_p$ of the polygonal lifts of $\phi_n^*(\gamma^{nD})$ to the Young lift of $\gamma$, which would follow from an analogue of~\eqref{eq:spine} or from $r$-variation bounds with $r<2$ for loop-erased random walk uniform in $n$. (H2) asks for $\rho_p$-convergence of the matched rerooted random-walk loops. (H3) needs tube bounds for loop-erased random walk uniform in the mesh, with the marks $h^p$ and $|A|$, whereas Lemma~\ref{lem:small} uses Brownian scaling of the loops and a fixed spine, and the estimate~(26) behind~\cite[Theorem~6.15]{BS26} controls only the total duration of small loops.
+\item \emph{The constant along SLE$_2$.} Does $\varepsilon^{-11/8}\Var(Z_\varepsilon\mid\gamma)$ converge almost surely, and is the limit a deterministic constant times the $5/4$-dimensional Minkowski content of $\gamma$? Does the area process, with loops counted at their first hit by $\gamma[0,s]$, converge after scaling by $\varepsilon^{-11/16}$ to a Brownian motion run in the natural parametrisation, as in Proposition~\ref{prop:spatial}? The proof stops at Lemma~\ref{lem:intensity}, whose two-sided bounds come from tube volumes and a winding argument and lose constants; the exact constant for the segment uses the exact slice formula for $V_t$, whose analogue for SLE$_2$ is the expected area of roots of small bridges meeting the curve near a typical point of its natural measure. A related counting limit for chordal SLE$_2$ was announced in~\cite{Qia26} and has since been withdrawn by its author.
+\item \emph{Three dimensions.} Is there a coupling of three-dimensional Brownian motion with the scaling limit of three-dimensional loop-erased random walk and an independent Brownian loop soup in which the Brownian path is the chronological attachment of the hit loops? If so, does its L\'evy area matrix split as in~\eqref{eq:area}? Sapozhnikov and Shiraishi~\cite[Theorem~1.1]{SS18} give the corresponding identity in law for the ranges, and~\cite[\S7]{BS26} notes that the attachment map is not continuous in this case. The proof of Theorem~\ref{thm:brownian} starts from the pathwise identity $W=\Xi(\gamma,\cL)$ of~\cite[Theorem~1.5]{BS26}, and this is where it stops. Sections~\ref{sec:common} and~\ref{sec:moving} use the dimension only through the form $A_jJ$ of the loop increments, and Lemma~\ref{lem:small} holds in $\R^3$ with the same threshold $a>d/2$, so the remaining ingredients would carry over to a spine of dimension below $2$.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The programs of Remarks~\ref{rem:deletion-numerics} and~\ref{rem:segment-numerics}, which test the deletion estimate on random polygonal configurations and evaluate the constant $K_0$ and the segment variance, are in the directory \texttt{code/} accompanying this paper, and their outputs are in \texttt{data/}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. The theorems, propositions and proofs were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently and wrote the programs of the remarks, and an agent running Anthropic's Claude wrote the text. No proof assistant was used. The attachment map, the coupling with loop-erased random walk and the question are due to Berestycki and Sauzedde~\cite{BS26}, the conjecture they proved to Lawler and Werner~\cite{LW04}, forward regularisation to Russo and Vallois~\cite{RV07}, the Donsker theorem in rough path topology to Breuillard, Friz and Huesmann~\cite{BFH09}, the H\"older regularity of the Brownian rough path to Friz and Victoir~\cite{FV05}, and Young integration to Young~\cite{You36}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{Bef08}
+V.~Beffara,
+\emph{The dimension of the SLE curves},
+Ann.\ Probab.\ \textbf{36} (2008), 1421--1452. \url{https://doi.org/10.1214/07-AOP364}
+
+\bibitem{BS26}
+N.~Berestycki and I.~Sauzedde,
+\emph{Brownian paths as loop-decorated SLEs},
+preprint, 2026, arXiv:2602.04673v1.
+
+\bibitem{Bil99}
+P.~Billingsley,
+\emph{Convergence of Probability Measures},
+2nd ed., Wiley, New York, 1999.
+
+\bibitem{BFH09}
+E.~Breuillard, P.~Friz and M.~Huesmann,
+\emph{From random walks to rough paths},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{137} (2009), 3487--3496. \url{https://doi.org/10.1090/S0002-9939-09-09930-4}
+
+\bibitem{FV05}
+P.~Friz and N.~Victoir,
+\emph{Approximations of the Brownian rough path with applications to stochastic analysis},
+Ann.\ Inst.\ H.\ Poincar\'e Probab.\ Statist.\ \textbf{41} (2005), 703--724. \url{https://doi.org/10.1016/j.anihpb.2004.05.003}
+
+\bibitem{FV10}
+P.~K.~Friz and N.~B.~Victoir,
+\emph{Multidimensional Stochastic Processes as Rough Paths},
+Cambridge Stud.\ Adv.\ Math.\ \textbf{120}, Cambridge University Press, 2010. \url{https://doi.org/10.1017/CBO9780511845079}
+
+\bibitem{Kau69}
+R.~Kaufman,
+\emph{Une propri\'et\'e m\'etrique du mouvement brownien},
+C.\ R.\ Acad.\ Sci.\ Paris S\'er.\ A-B \textbf{268} (1969), A727--A728.
+
+\bibitem{LR15}
+G.~F.~Lawler and M.~A.~Rezaei,
+\emph{Minkowski content and natural parameterization for the Schramm--Loewner evolution},
+Ann.\ Probab.\ \textbf{43} (2015), 1082--1120. \url{https://doi.org/10.1214/13-AOP874}
+
+\bibitem{LSW04}
+G.~F.~Lawler, O.~Schramm and W.~Werner,
+\emph{Conformal invariance of planar loop-erased random walks and uniform spanning trees},
+Ann.\ Probab.\ \textbf{32} (2004), 939--995. \url{https://doi.org/10.1214/aop/1079021469}
+
+\bibitem{LW04}
+G.~F.~Lawler and W.~Werner,
+\emph{The Brownian loop soup},
+Probab.\ Theory Related Fields \textbf{128} (2004), 565--588. \url{https://doi.org/10.1007/s00440-003-0319-6}
+
+\bibitem{Lyo98}
+T.~J.~Lyons,
+\emph{Differential equations driven by rough signals},
+Rev.\ Mat.\ Iberoam.\ \textbf{14} (1998), 215--310. \url{https://doi.org/10.4171/RMI/240}
+
+\bibitem{Qia26}
+Z.~Qiao,
+\emph{Small Brownian loops hitting SLE$_2$: an exact natural-content limit},
+preprint, 2026, arXiv:2607.26439v1; withdrawn by the author in v2.
+
+\bibitem{RV07}
+F.~Russo and P.~Vallois,
+\emph{Elements of stochastic calculus via regularization},
+in: S\'eminaire de Probabilit\'es XL, Lecture Notes in Math.\ \textbf{1899}, Springer, 2007, 147--185. \url{https://doi.org/10.1007/978-3-540-71189-6_7}
+
+\bibitem{SS18}
+A.~Sapozhnikov and D.~Shiraishi,
+\emph{On Brownian motion, simple paths, and loops},
+Probab.\ Theory Related Fields \textbf{172} (2018), 615--662. \url{https://doi.org/10.1007/s00440-017-0817-6}
+
+\bibitem{Wer12}
+B.~M.~Werness,
+\emph{Regularity of Schramm--Loewner evolutions, annular crossings, and rough path theory},
+Electron.\ J.\ Probab.\ \textbf{17} (2012), 1--21. \url{https://doi.org/10.1214/EJP.v17-2331}
+
+\bibitem{You36}
+L.~C.~Young,
+\emph{An inequality of the H\"older type, connected with Stieltjes integration},
+Acta Math.\ \textbf{67} (1936), 251--282. \url{https://doi.org/10.1007/BF02401743}
+
+\bibitem{Zha11}
+D.~Zhan,
+\emph{Loop-erasure of planar Brownian motion},
+Comm.\ Math.\ Phys.\ \textbf{303} (2011), 709--720. \url{https://doi.org/10.1007/s00220-011-1234-9}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}

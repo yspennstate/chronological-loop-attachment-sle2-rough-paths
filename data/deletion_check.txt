@@ -1,0 +1,2 @@
+trials 2000 violations 0 max D2/upper 0.301
+max |D12 - dC|, |D21 + dC|, |D11|: 0.0 0.0 0.0 nK 28 n 57

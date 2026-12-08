@@ -1,0 +1,2 @@
+Var(S_eps)/eps^1.5 MC = 0.01222 +- 0.00018  (eps=0.0001, n=1500)
+claimed leading coefficient L/(32 sqrt(2pi)) = 0.01247

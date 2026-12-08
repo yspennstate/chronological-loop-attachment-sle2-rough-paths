@@ -1,0 +1,7 @@
+inner m-integral, y>0, matches claim: True
+inner m-integral, y<0, matches claim: True
+y-integral = 3/(4*k**6)  (claim 3/(4 k^6)): True
+in terms of s: 3/(32*s**3)
+K0 = 3*sqrt(2)*sqrt(pi)/64 = 0.11749820037332814855
+claim 3 sqrt(2 pi)/64 : True
+K0/(3 pi) = sqrt(2)/(64*sqrt(pi))  equals 1/(32 sqrt(2 pi)): True = 0.0124669462625448
